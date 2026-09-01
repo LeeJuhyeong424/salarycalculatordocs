@@ -389,6 +389,18 @@ code {
   padding: 0 .3rem;
 }
 
+/* 한 절 안에서 덩어리를 한 번 더 나눌 때 (예: 부양가족 채우는 법) */
+.sec__sub {
+  font-size: clamp(1.15rem, 3vw, 1.3rem);
+  font-weight: 750;
+  margin-top: 2.5rem;
+  margin-bottom: .9rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--line);
+  /* 위에 붙어 있는 막대에 제목이 가리지 않게 (.sec 의 padding-top 과 같은 역할) */
+  scroll-margin-top: 5rem;
+}
+
 .small { font-size: .875rem; color: var(--ink-3); }
 
 /* 카드 3장 */
