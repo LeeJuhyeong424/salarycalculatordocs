@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>근태관리 계산기 사용법</title>
-<meta name="description" content="내 근태를 직접 넣고 이번 달 급여가 얼마 나올지 미리 보는 도구의 사용 안내입니다.">
+<meta name="description" content="근무한 날을 달력에 찍으면 이번 달 예상 급여를 보여 주는 근태관리 계산기(웹·안드로이드 앱)의 사용 안내예요.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
 </head>
 <body>
 
@@ -17,1208 +18,821 @@
 
 <header class="topbar">
   <div class="topbar__inner">
-    <button class="topbar__menu" id="menuBtn" aria-expanded="false" aria-controls="toc">
-      <span class="topbar__menu-bars" aria-hidden="true"></span>
-      <span class="sr-only">목차 열기</span>
+    <button class="iconbtn menubtn" id="menuBtn" aria-expanded="false" aria-controls="toc" aria-label="목차 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-
     <a class="brand" href="#top">
-      <span class="brand__mark" aria-hidden="true">근</span>
-      <span class="brand__text">근태관리 계산기 <em>사용법</em></span>
+      <img src="assets/logo-wide.png" alt="근태관리 계산기" width="754" height="192">
+      <span class="brand__sub">사용법</span>
     </a>
-
     <div class="topbar__right">
-      <button class="themebtn" id="themeBtn" title="화면 밝기 바꾸기">
-        <span class="themebtn__icon" aria-hidden="true"></span>
-        <span class="sr-only">밝게 / 어둡게 전환</span>
+      <button class="iconbtn" id="themeBtn" aria-label="화면 밝기 바꾸기">
+        <svg class="theme-icon theme-icon--auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
-      <a class="btn btn--go" href="https://salarycalculator.leejuhyeong.pe.kr" target="_blank" rel="noopener">
-        열기 <span aria-hidden="true">↗</span>
-      </a>
+      <a class="btn btn--primary btn--sm" href="https://salarycalculator.leejuhyeong.pe.kr" target="_blank" rel="noopener">열기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <div class="topbar__progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <div class="shell" id="top">
 
-  <!-- ─────────────── 목차 ─────────────── -->
   <nav class="toc" id="toc" aria-label="목차">
     <p class="toc__title">목차</p>
-    <ol class="toc__list">
-      <li><a href="#start">시작하기 전에</a></li>
-      <li><a href="#login">1 · 로그인</a></li>
-      <li><a href="#profile">2 · 내 정보 설정</a></li>
-      <li><a href="#daily">3 · 매일 근태 찍기</a></li>
-      <li><a href="#dayoff" class="toc__flag">4 · 휴무 정산 <span>중요</span></a></li>
-      <li><a href="#ot">5 · OT 넣기</a></li>
-      <li><a href="#promo">6 · 프로모션</a></li>
-      <li><a href="#extra">7 · 이달 추가수당</a></li>
-      <li><a href="#payroll">8 · 급여 보기 · PDF</a></li>
-      <li><a href="#share">9 · 급여 공유하기</a></li>
-      <li><a href="#weekly">주휴수당</a></li>
-      <li><a href="#notice">공지 확인</a></li>
-      <li><a href="#display">화면 밝기</a></li>
-      <li><a href="#faq">자주 묻는 질문</a></li>
-      <li><a href="#remember">딱 세 가지만</a></li>
+    <ol>
+      <li><a href="#start"><span class="num">1</span>시작하기</a></li>
+      <li><a href="#signup"><span class="num">2</span>가입 · 본인인증</a></li>
+      <li><a href="#profile"><span class="num">3</span>근무 정보 설정</a></li>
+      <li><a href="#daily"><span class="num">4</span>매일 근태 찍기</a></li>
+      <li><a href="#ot"><span class="num">5</span>OT · 프로모션</a></li>
+      <li><a href="#bulk"><span class="num">6</span>여러 날 입력</a></li>
+      <li><a href="#extra"><span class="num">7</span>추가수당 · OT 목표</a></li>
+      <li><a href="#dayoff"><span class="num">8</span>휴무 정산이란? <span class="pill">중요</span></a></li>
+      <li><a href="#payroll"><span class="num">9</span>급여 명세 보는 법</a></li>
+      <li><a href="#settings"><span class="num">10</span>내 정보 · 공지 · 알림</a></li>
+      <li><a href="#migrate"><span class="num">11</span>예전 기록 옮기기</a></li>
+      <li><a href="#support"><span class="num">12</span>광고 제거 · 후원</a></li>
+      <li><a href="#faq"><span class="num">13</span>자주 묻는 질문</a></li>
     </ol>
+    <p class="toc__foot"><span class="tag tag--app">앱</span> 안드로이드 앱에만 &nbsp; <span class="tag tag--web">웹</span> 웹에만</p>
   </nav>
-  <div class="toc__scrim" id="scrim" hidden></div>
+  <div class="scrim" id="scrim" hidden></div>
 
-  <!-- ─────────────── 본문 ─────────────── -->
-  <main class="doc" id="main">
+  <main id="main">
 
-    <section class="hero">
-      <p class="hero__eyebrow">스케줄 근무자용</p>
-      <h1 class="hero__title">내 근태를 넣으면<br>이번 달 급여가 보입니다</h1>
-      <p class="hero__lead">
-        급여를 받기 <em>전에</em> 미리 확인하는 도구입니다.
-        회사 공식 급여명세서가 아니라 <strong>예상액</strong>이지만, 실제와 최대한 맞도록 만들었습니다.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="https://salarycalculator.leejuhyeong.pe.kr" target="_blank" rel="noopener">
-          계산기 열기 <span aria-hidden="true">↗</span>
-        </a>
-        <a class="btn" href="#dayoff">가장 중요한 규칙 보기</a>
+    <!-- ─────────────── 첫 화면 ─────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">근태관리 계산기 사용법</p>
+        <h1 id="hero-title">근무한 날을 찍으면<br>이번 달 급여가 보여요</h1>
+        <p>달력에 근태를 찍으면 OT·야간·주휴수당부터 4대보험·세금까지 계산해 <b>예상 실수령액</b>을 보여 줘요. 회사 공식 급여명세서가 아니라 <b>예상액</b>이에요.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="https://salarycalculator.leejuhyeong.pe.kr" target="_blank" rel="noopener">계산기 열기 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="#dayoff">가장 중요한 규칙</a>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock__label">예시 · 월요일 근무 · 이날 예상 (세전)</div>
+        <div class="mock__big">82,560원</div>
+        <div class="mock__sub">09:00~18:00 · 휴게 13:00~14:00 · 시급 10,320원</div>
+        <div class="mock__week">
+          <div class="mock__day is-sun"><b>일</b><span class="chip st-off">휴무</span></div>
+          <div class="mock__day"><b>월</b><span class="chip st-work">근무</span></div>
+          <div class="mock__day"><b>화</b><span class="chip st-work">근무</span></div>
+          <div class="mock__day"><b>수</b><span class="chip st-paid">연차</span></div>
+          <div class="mock__day"><b>목</b><span class="chip st-early">조퇴</span></div>
+          <div class="mock__day"><b>금</b><span class="chip st-work">근무</span></div>
+          <div class="mock__day"><b>토</b><span class="chip st-off">휴무</span></div>
+        </div>
+        <div class="mock__note">달력 칸 색: 근무 · 유급휴가 · 휴무 · 조퇴/OT · 결근</div>
       </div>
     </section>
 
-    <!-- 시작하기 전에 -->
-    <section id="start" class="sec">
-      <h2 class="sec__h">시작하기 전에</h2>
-      <p>세 가지만 미리 알아 두면 나머지는 화면을 보면서 하시면 됩니다.</p>
+    <!-- ─────────────── 1. 시작하기 ─────────────── -->
+    <section class="sec" id="start" aria-labelledby="start-h">
+      <p class="sec__kicker">1 · 시작하기</p>
+      <h2 id="start-h">어디서 쓰나요?</h2>
+      <p class="lead">웹과 안드로이드 앱이 <b>같은 계정, 같은 기록</b>을 써요. 어느 쪽에서 입력해도 다른 쪽에 그대로 보여요.</p>
 
-      <ul class="cards">
-        <li class="card">
-          <span class="card__n">01</span>
-          <h3>가입 절차가 없습니다</h3>
-          <p>계정은 관리자가 미리 만들어 둡니다. 받은 이메일과 초기 비밀번호로 들어오시면 됩니다.</p>
-        </li>
-        <li class="card">
-          <span class="card__n">02</span>
-          <h3>처음 두 번은 설정입니다</h3>
-          <p>이름·비밀번호를 정하고, 「내 정보」를 채워야 달력과 급여가 열립니다. 한 번만 하면 됩니다.</p>
-        </li>
-        <li class="card">
-          <span class="card__n">03</span>
-          <h3>내 것만 보입니다</h3>
-          <p>다른 사람의 근태나 급여는 보이지 않고, 내 것도 남에게 보이지 않습니다.</p>
-        </li>
-        <li class="card">
-          <span class="card__n">04</span>
-          <h3>안 찍은 날은 0원</h3>
-          <p>입력하지 않은 날은 급여가 생기지도, 깎이지도 않습니다. 다만 <b>쉰 날은 꼭 찍어야</b> 합니다.</p>
-        </li>
+      <div class="cards cards--2">
+        <div class="card">
+          <h3>PC · 아이폰 <span class="tag tag--web">웹</span></h3>
+          <p>브라우저로 <a href="https://salarycalculator.leejuhyeong.pe.kr" target="_blank" rel="noopener">salarycalculator.leejuhyeong.pe.kr</a>에 들어가요. 아이폰 앱은 아직 없어요.</p>
+        </div>
+        <div class="card">
+          <h3>안드로이드 폰 <span class="tag tag--app">앱</span></h3>
+          <p>안드로이드에서는 <b>앱으로만</b> 써요. 폰 브라우저로 웹 주소에 들어가면 <span class="ui">앱 열기</span> 또는 <span class="ui">Play 스토어에서 설치</span> 화면이 나와요.</p>
+        </div>
+      </div>
+      <p class="small muted">안드로이드에서도 받은 <b>공유 링크</b>, 이 사용법, 약관, 계정 삭제 페이지는 브라우저로 열려요.</p>
+
+      <h3>로그인</h3>
+      <p><span class="ui">Google로 계속하기</span> <span class="ui">카카오 로그인</span> <span class="ui">네이버로 계속하기</span> 중 하나를 눌러요. 비밀번호는 따로 없어요. <b>처음이면 가입, 가입했다면 바로 로그인돼요.</b></p>
+      <ul>
+        <li>이 기기에서 마지막으로 쓴 방법 위에 <b>"지난번에 사용"</b>이 붙어요.</li>
+        <li>카카오·네이버는 <b>이메일 제공에 동의</b>해야 가입할 수 있어요. 이메일이 없는 계정이면 다른 방법으로 로그인해 주세요.</li>
+        <li><span class="tag tag--app">앱</span> 각 서비스의 로그인 창이 앱 안에서 떠요(브라우저로 넘어가지 않아요).</li>
       </ul>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th>로그인 유지</th><th>어떻게</th></tr></thead>
+          <tbody>
+            <tr><th><span class="tag tag--web">웹</span></th><td><span class="ui">로그인 유지 (30일)</span>이 기본으로 켜져 있어요. <b>공용 PC라면 해제</b>하세요. 해제하면 브라우저를 닫을 때 로그아웃돼요.</td></tr>
+            <tr><th><span class="tag tag--app">앱</span></th><td>직접 로그아웃하기 전까지 로그인이 유지돼요.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>화면 구성</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>앱</th><th>웹</th></tr></thead>
+          <tbody>
+            <tr><th>메뉴</th><td>아래쪽 탭 <b>달력 · 급여 명세 · 내 정보</b></td><td>위쪽 메뉴 <b>달력 · 급여 명세 · 내 정보</b></td></tr>
+            <tr><th>공지</th><td>달력 위 종 아이콘</td><td>위쪽 종 아이콘</td></tr>
+            <tr><th>오류 신고</th><td>내 정보 › 오류 신고</td><td>위쪽 <span class="ui">오류 신고</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>인터넷이 끊기면</h3>
+      <div class="cards cards--2">
+        <div class="card">
+          <h3><span class="tag tag--app">앱</span> 그대로 입력 가능</h3>
+          <p>달력·하루 입력·여러 날 입력은 계속 쓸 수 있어요. 휴대폰에 먼저 저장했다가 연결되면 자동으로 올려요. 달력 위에 <b>"저장 안 된 변경 N건"</b>이 보이면 아직 못 올린 거예요.</p>
+        </div>
+        <div class="card">
+          <h3><span class="tag tag--web">웹</span> 저장할 수 없음</h3>
+          <p>웹은 인터넷이 있어야 저장돼요. 끊기면 "인터넷 연결이 끊겼어요"가 떠요.</p>
+        </div>
+      </div>
+      <p class="small">로그인·공지·공유 링크·결제·오류 신고는 앱에서도 인터넷이 필요해요. 같은 날을 웹과 앱에서 따로 고치면 <b>나중에 저장한 쪽</b>이 남고, 바뀐 날을 알려 줘요. 원하면 그 창에서 다른 쪽 내용으로 되돌릴 수 있어요.</p>
     </section>
 
-    <!-- 1 로그인 -->
-    <section id="login" class="sec">
-      <p class="sec__step">STEP 1</p>
-      <h2 class="sec__h">로그인</h2>
+    <!-- ─────────────── 2. 가입 · 본인인증 ─────────────── -->
+    <section class="sec" id="signup" aria-labelledby="signup-h">
+      <p class="sec__kicker">2 · 처음 한 번만</p>
+      <h2 id="signup-h">가입 · 본인인증</h2>
+      <p class="lead">처음 로그인하면 가입 단계가 이어져요. 단계 위에 <b>1/3 · 2/3 · 3/3</b>이 보여요. 중간에 나가도 다음 로그인 때 이어서 해요.</p>
 
       <ol class="steps">
         <li>
-          <h3>이메일과 비밀번호를 넣습니다</h3>
-          <p>관리자에게 받은 그대로 넣고 <b>로그인</b>을 누르세요.</p>
+          <h4>약관 동의 (1/3)</h4>
+          <p>이용약관은 <b>필수</b>, 개인정보처리방침은 <b>확인</b>(동의 없이 안내만), 광고성 정보 수신은 <b>선택</b>이에요. <span class="ui">전체 동의</span>를 누르면 한 번에 체크돼요. 만 14세 미만은 가입할 수 없어요.</p>
         </li>
         <li>
-          <h3>이름과 새 비밀번호를 정합니다</h3>
-          <p>
-            처음 들어오면 <b>「시작하기 전에 두 가지만」</b> 화면이 먼저 뜹니다.
-            <b>이름</b>과 <b>새 비밀번호</b>를 넣어야 다음으로 넘어갑니다.
-          </p>
-          <p>
-            받으신 초기 비밀번호는 만들어 준 담당자도 알고 있습니다. 급여가 보이는
-            화면이라 본인만 아는 것으로 바꿔야 열립니다. <b>8자 이상</b>이면 됩니다.
-            이름은 급여명세서에 찍히는 이름으로 넣으세요.
-          </p>
+          <h4>본인인증 (2/3)</h4>
+          <p>한 사람이 계정 하나만 만들도록 <b>가입할 때 한 번만</b> 해요. 다음부터는 SNS 로그인만 하면 돼요. <span class="ui">본인인증 시작</span>을 누르고 이미 쓰는 앱으로 인증해요.</p>
+        </li>
+        <li>
+          <h4>예전 기록 (3/3)</h4>
+          <p>예전 근태관리 계산기를 썼다면 <span class="ui">예전 기록 옮겨 달라고 요청하기</span>, 아니면 <span class="ui">처음부터 새로 기록하기</span>. 이전 마감일이 지나면 이 단계는 건너뛰어요. → <a href="#migrate">예전 기록 옮기기</a></p>
+        </li>
+        <li>
+          <h4>근무 정보 설정</h4>
+          <p>시급·평소 근무시간 등을 넣고 <span class="ui">저장하고 시작</span>을 누르면 달력이 열려요. → <a href="#profile">근무 정보 설정</a><br><span class="tag tag--app">앱</span> 처음 한 번 알림 허용 안내가 나와요.</p>
         </li>
       </ol>
 
-      <div class="note">
-        <p class="note__h">비밀번호를 잊었을 때</p>
-        <p>
-          로그인 화면 아래 <b>「비밀번호를 잊으셨나요? 메일로 인증코드 받기」</b>를 누르면
-          메일로 <b>6자리 숫자</b>가 옵니다. 그 숫자를 보고 있던 화면에 그대로 입력하세요.
-        </p>
-        <details class="why">
-          <summary>링크가 아니라 숫자를 쓰는 이유</summary>
-          <p>
-            휴대폰에서는 카톡·메일 앱이 링크를 <b>앱 안의 브라우저</b>로 열어 버립니다.
-            그러면 링크를 누른 곳과 로그인을 요청한 곳이 달라져서 반드시 실패합니다.
-            숫자는 지금 보고 있는 화면에 그대로 치면 되니 그런 문제가 없습니다.
-          </p>
-        </details>
+      <h3>본인인증에 쓸 수 있는 앱 (13가지)</h3>
+      <ul class="idv" aria-label="본인인증 수단">
+        <li>PASS</li><li>토스</li><li>카카오</li><li>네이버</li><li>금융인증서</li><li>KB국민</li><li>신한</li><li>하나</li><li>우리</li><li>IBK기업</li><li>NH농협</li><li>카카오뱅크</li><li>삼성패스</li>
+      </ul>
+      <ul>
+        <li>본인인증은 <b>하루 3번</b>까지 시도할 수 있어요. 다 쓰면 다음 날 다시 해요.</li>
+        <li>저장하는 건 <b>실명</b>뿐이에요. 생년월일·전화번호는 저장하지 않고, 탈퇴하면 모두 지워요.</li>
+        <li>반드시 <b>본인 명의</b>로 인증해 주세요. 가족 명의로 하면 그 사람 계정이 돼요.</li>
+      </ul>
+
+      <h3>이럴 땐 이렇게</h3>
+      <div class="cards cards--2">
+        <div class="card">
+          <h3>다른 방법으로 가입한 적이 있어요</h3>
+          <p>예: 구글로 가입했는데 카카오로 들어온 경우. 원래 쓰던 방법으로 로그인하면 인증 없이 바로 들어가요. 그냥 본인인증을 해도 <b>"이미 가입하신 분이에요"</b>가 뜨고, <span class="ui">카카오 연결하고 계속</span>을 누르면 다음부터 어느 쪽으로 들어와도 같은 계정이에요.</p>
+        </div>
+        <div class="card">
+          <h3>본인 명의 폰·인증서가 없어요</h3>
+          <p>본인인증 화면 아래 <span class="ui">관리자에게 가입 요청</span>을 눌러 이름과 사유를 보내요. 관리자가 확인해 승인하면 알림과 메일이 와요. <b>승인 전에는 쓸 수 없어요.</b></p>
+        </div>
       </div>
+      <p class="small">같은 방법의 다른 계정(예: 구글 계정 두 개)으로 들어오면, 연결된 계정을 지금 계정으로 바꿀지 물어봐요. 로그인 방법(Google·카카오·네이버)마다 하나씩만 연결돼요.</p>
     </section>
 
-    <!-- 2 내 정보 -->
-    <section id="profile" class="sec">
-      <p class="sec__step">STEP 2 · 처음 한 번만</p>
-      <h2 class="sec__h">내 정보 설정</h2>
-      <p class="sec__lead">
-        여기 값이 <strong>모든 계산의 기준</strong>입니다. 이게 틀리면 아래 전부가 틀립니다.
-      </p>
+    <!-- ─────────────── 3. 근무 정보 ─────────────── -->
+    <section class="sec" id="profile" aria-labelledby="profile-h">
+      <p class="sec__kicker">3 · 모든 계산의 기준</p>
+      <h2 id="profile-h">근무 정보 설정</h2>
+      <p class="lead">여기 값으로 모든 금액을 계산해요. <b>이게 틀리면 나머지가 전부 틀려요.</b> 처음 한 번 넣고, 나중에 <span class="path">내 정보 › 근무 정보</span>에서 바꿀 수 있어요.</p>
 
-      <div class="note note--warn">
-        <p class="note__h">채우기 전에는 달력·급여가 열리지 않습니다</p>
-        <p>
-          <b>이름 · 시급 · 출근 · 퇴근 · 부양가족 수</b> 다섯 가지가 있어야 급여를
-          계산할 수 있습니다. 하나라도 비어 있으면 이 화면으로 되돌아오고,
-          <b>무엇이 비었는지 항목 이름으로 알려 줍니다.</b> 채우고 저장하면 바로 열립니다.
-        </p>
-      </div>
-
-      <div class="tablewrap">
-        <table class="tbl">
-          <thead><tr><th>항목</th><th>어떻게 넣나</th></tr></thead>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>칸</th><th>넣는 법</th></tr></thead>
           <tbody>
-            <tr><td><b>시급</b></td><td>월급제여도 시급으로 환산해서 넣습니다. 그해 <b>최저시급</b>이 옆에 표시되고, 그보다 낮게 넣으면 알려 줍니다</td></tr>
-            <tr><td><b>식대</b></td><td>받는 분만 넣고, 없으면 <b>0 또는 빈칸</b>. 아래 설명 참고</td></tr>
-            <tr><td><b>고정 근무시간대</b></td><td>평소 출퇴근 시각. <code>22:00~02:00</code> 처럼 넣으면 익일 퇴근으로 자동 인식합니다</td></tr>
-            <tr><td><b>휴게시간</b></td><td>몇 분이 아니라 <b>시각</b>으로 넣습니다 (예: <code>13:00~14:00</code>)</td></tr>
-            <tr><td><b>부양가족 수</b></td><td>본인 포함. 배우자도 1명으로 셉니다. <b>아래 설명 참고</b></td></tr>
-            <tr><td><b>8~20세 자녀 수</b></td><td>부양가족 중 해당하는 인원. 넣으면 소득세가 더 줄어듭니다. <b>아래 설명 참고</b></td></tr>
+            <tr><th>시급</th><td>월급제라면 시급으로 바꿔 넣어요. 아래에 그해 최저임금이 보이고, 더 낮으면 알려 줘요(저장은 돼요).</td></tr>
+            <tr><th>평소 출근·퇴근</th><td>24시간제, 1분 단위. <b>22:00~02:00</b>처럼 넣으면 다음 날 퇴근으로 알아서 봐요.</td></tr>
+            <tr><th>휴게 시간</th><td>몇 분이 아니라 <b>시각</b>으로 넣어요(예: 13:00~14:00). 휴게가 없으면 <span class="ui">휴게 시간 있음</span>을 꺼요.</td></tr>
+            <tr><th>월 식대</th><td>받는 분만. 없으면 0. 아래 설명 참고.</td></tr>
+            <tr><th>부양가족</th><td><b>본인 포함</b> 1~11명. 소득세에만 쓰여요. 아래 설명 참고.</td></tr>
+            <tr><th>8~20세 자녀</th><td>부양가족 중 8~20세 자녀 수(0~10). 소득세가 더 줄어요.</td></tr>
+            <tr><th>근무 시작일</th><td><b>첫 설정 때만.</b> 이 회사에서 일하기 시작한 날이에요(기본은 가입한 달 1일). 이날 전 날짜는 달력에 회색으로 보이고 계산에서 빠져요.</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="note">
-        <p class="note__h">식대는 &lsquo;더 받는 돈&rsquo;이 아닙니다</p>
-        <p>
-          식대를 넣으면 <b>그만큼 기본급이 줄고</b> 식대 항목으로 옮겨 갑니다.
-          받는 총액은 그대로입니다. 대신 식대는 <b>세금이 붙지 않아서</b>
-          4대보험과 소득세가 줄고 <b>실수령액이 늘어납니다.</b>
-        </p>
-        <figure class="formula" style="margin-top:1rem">
-<pre><code>식대 없음                   식대 20만원
-  기본급  1,651,200           기본급  1,451,200
-                              식대      200,000  (세금 안 붙음)
-  ───────────────           ───────────────
-  지급 계 2,274,528           지급 계 2,274,528   ← 같음
-  실수령  2,022,510           실수령  2,049,018   ← 26,508원 늘어남</code></pre>
-        </figure>
-        <details class="why">
-          <summary>왜 기본급이 줄어드나</summary>
-          <p>
-            급여 총액을 정해 놓고 그중 일부를 식대로 떼는 방식이라 그렇습니다.
-            명세서에 기본급이 줄어 보여도 <b>받는 돈이 깎인 게 아닙니다.</b>
-            세금이 안 붙는 쪽으로 옮겨 담은 것뿐이라 오히려 손에 쥐는 돈은 늡니다.
-            비과세는 <b>월 20만원까지</b>고, 넘는 금액에는 세금이 붙습니다.
-          </p>
-        </details>
+      <div class="box box--info">
+        <span class="box__t">휴게는 왜 시각으로 넣나요?</span>
+        <p>휴게가 밤 10시 이후에 걸치면 그만큼 야간수당에서 빼야 정확해요. "60분"이라는 숫자만으로는 알 수 없어요. 계산기가 휴게를 마음대로 넣지 않아요. 설정한 그대로만 계산해요.</p>
+        <p>휴게가 없으면 <b>반차·반휴를 고를 수 없어요.</b> 반쪽을 휴게 시간 기준으로 나누기 때문이에요.</p>
       </div>
 
-      <div class="note note--warn">
-        <p class="note__h">휴게시간이 없으면 꺼 두세요</p>
-        <p>
-          <b>「휴게시간 있음」</b>을 끄면 됩니다. 4시간 근무처럼 미리 쉬고 오는 경우가 여기 해당합니다.
-          시스템이 법정 휴게를 마음대로 넣지 않습니다 — 설정한 그대로만 계산합니다.
-        </p>
-        <details class="why">
-          <summary>휴게를 왜 시각으로 받나</summary>
-          <p>
-            휴게가 22시 이후에 걸치면 야간수당에서 그만큼 빼야 정확합니다.
-            <b>"30분"</b> 이라는 숫자만으로는 그게 야간에 걸리는지 알 수 없습니다.
-          </p>
-        </details>
+      <div class="box box--good">
+        <span class="box__t">식대는 '더 받는 돈'이 아니에요</span>
+        <p>식대를 넣으면 급여 명세에서 <b>기본급이 그만큼 줄고 식대 줄이 따로</b> 생겨요. 받는 총액(세전)은 그대로예요. 대신 식대는 <b>월 20만 원까지 세금이 붙지 않아서</b> 4대보험·소득세가 줄고 실수령액이 조금 늘어요. 20만 원을 넘는 부분은 세금이 붙어요.</p>
       </div>
 
-      <!-- 부양가족 · 자녀 -->
-      <h3 id="dependents" class="sec__sub">
-        <span class="hl">부양가족 수</span> 와 <span class="hl">8~20세 자녀 수</span> 채우는 법
-      </h3>
-      <p>
-        제일 많이 헷갈려 하시는 두 칸입니다. 천천히 하나씩 보시면 어렵지 않습니다.
-        <b>이 두 숫자는 소득세를 얼마 떼는지에만 쓰입니다.</b> 시급·근무시간·수당에는
-        아무 영향이 없습니다.
-      </p>
-
-      <div class="note">
-        <p class="note__h">부양가족 수 = <b>나까지 세서, 내 벌이로 먹고 사는 식구 수</b></p>
-        <p>
-          <b>혼자 사시면 그냥 <span class="hl">1</span> 입니다.</b> 0 이 아닙니다 &mdash;
-          나 자신도 한 명으로 셉니다. 여기서부터 식구를 한 명씩 더해 나가면 됩니다.
-          숫자가 클수록 매달 떼는 소득세가 줄어듭니다.
-        </p>
-        <p>
-          아래 표를 위에서부터 읽으면서 <b>「우리 집에 이런 사람이 있나」</b> 만 확인하시면 됩니다.
-        </p>
-        <div class="tablewrap">
-          <table class="tbl">
-            <thead><tr><th>누구</th><th>세나요?</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><b>나 자신</b></td>
-                <td><b>무조건 1명으로 셉니다.</b> 빼먹지 마세요</td>
-              </tr>
-              <tr>
-                <td><b>배우자</b><br><span class="small">남편 · 아내</span></td>
-                <td>
-                  <b>배우자가 돈을 안 벌거나 아주 적게 벌면</b> 1명으로 셉니다.
-                  나이는 상관없습니다.<br>
-                  <b>맞벌이면 대개 못 셉니다</b> &mdash; 배우자도 본인 회사에서 따로
-                  「본인 1명」으로 세고 있기 때문입니다
-                </td>
-              </tr>
-              <tr>
-                <td><b>자녀</b><br><span class="small">아들 · 딸 · 손주</span></td>
-                <td>
-                  <b>만 20세 이하</b>면 셉니다. 갓난아기도 1명입니다.<br>
-                  <b>만 21세부터는 못 셉니다</b> (대학생이어도 마찬가지입니다).
-                  장애가 있는 자녀는 나이와 상관없이 셉니다
-                </td>
-              </tr>
-              <tr>
-                <td><b>부모님 · 조부모님</b></td>
-                <td>
-                  <b>만 60세 이상</b>이고 소득이 거의 없으면 셉니다.
-                  <b>따로 살아도 됩니다</b> &mdash; 내가 생활비를 대고 있으면 인정됩니다
-                </td>
-              </tr>
-              <tr>
-                <td><b>형제자매</b><br><span class="small">동생 · 언니 · 오빠</span></td>
-                <td>
-                  <b>만 20세 이하</b>이거나 <b>만 60세 이상</b>이고,
-                  <b>같이 살아야</b> 셉니다
-                </td>
-              </tr>
-              <tr>
-                <td><b>그 밖의 사람</b><br><span class="small">사위 · 며느리 · 삼촌 · 이모 · 사촌 · 친구</span></td>
-                <td><b>못 셉니다.</b> 같이 살아도 안 됩니다</td>
-              </tr>
-            </tbody>
-          </table>
+      <details class="more">
+        <summary>부양가족 · 8~20세 자녀 수 세는 법</summary>
+        <div class="more__body">
+          <p>이 두 숫자는 <b>소득세를 얼마 떼는지에만</b> 쓰여요. 시급·근무시간·수당과는 상관없어요. <b>회사에 신고해 둔 것과 똑같이</b> 넣으세요. 크게 적는다고 실제로 받는 돈이 늘지는 않고, 예상 실수령액만 실제와 어긋나요.</p>
+          <h4>부양가족 = 나까지 세서, 내 벌이로 사는 식구 수</h4>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>누구</th><th>셀 수 있을 때</th></tr></thead>
+              <tbody>
+                <tr><th>나</th><td>무조건 1명. 혼자 살면 <b>1</b>이에요(0이 아니에요).</td></tr>
+                <tr><th>배우자</th><td>소득이 없거나 아주 적으면. 맞벌이는 보통 못 세요.</td></tr>
+                <tr><th>자녀·손주</th><td>만 20세 이하(장애가 있으면 나이 상관없음).</td></tr>
+                <tr><th>부모·조부모</th><td>만 60세 이상이고 소득이 거의 없으면. 따로 살아도 생활비를 대고 있으면 돼요.</td></tr>
+                <tr><th>형제자매</th><td>만 20세 이하 또는 만 60세 이상이고 같이 살 때.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">나를 뺀 모두에게 "1년 소득 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)" 조건이 붙어요. 한 사람을 두 집에서 같이 셀 수 없어요(부모님은 형제 중 한 명만, 아이는 부부 중 한 명만).</p>
+          <h4>8~20세 자녀 = 위에서 센 아이 중 8~20살만 한 번 더</h4>
+          <p>부양가족에서 빼는 게 아니라 <b>두 칸 모두</b> 적어요. 7살 이하는 이 칸에 넣지 않아요. 예: 아이 둘(10살·5살), 배우자 전업 → 부양가족 <b>4</b>, 8~20세 자녀 <b>1</b>.</p>
+          <p class="small">이 칸에 넣으면 매달 소득세에서 1명 20,830원, 2명 45,830원, 3명부터는 1명마다 33,330원씩 더 빼요(2026년 3월 간이세액표 기준). 잘 모르겠으면 회사 급여명세서의 소득세와 이 계산기의 소득세를 맞춰 보세요.</p>
         </div>
-        <p>
-          <b>나 자신을 빼고 모두에게 걸리는 조건이 하나 더 있습니다 &mdash; 그 사람이
-          벌이가 거의 없어야 합니다.</b> 기준은 <b>1년에 소득 100만원까지</b>이고,
-          월급 받고 일하는 경우라면 <b>1년 급여 총액 500만원까지</b>입니다.
-          이보다 많이 벌면 그 사람은 못 셉니다.
-        </p>
-        <p>
-          <b>한 사람을 두 집에서 같이 셀 수는 없습니다.</b> 형제가 각자 회사에
-          부모님을 올리면 나중에 문제가 됩니다. 부모님은 형제 중 <b>한 사람만</b>,
-          아이는 부부 중 <b>한 사람만</b> 셉니다.
-        </p>
+      </details>
 
-        <p class="note__eg">
-          <b>혼자 사는 사람</b><br>
-          &nbsp;&nbsp;나 → <b>1</b><br><br>
-
-          <b>배우자가 전업 · 아이 둘 (10살 · 5살)</b><br>
-          &nbsp;&nbsp;나 + 배우자 + 아이 + 아이 → <b>4</b><br><br>
-
-          <b>맞벌이 부부 · 아이 둘 (아이는 내가 올리기로 함)</b><br>
-          &nbsp;&nbsp;나 + 아이 + 아이 → <b>3</b> &nbsp;(배우자는 못 셉니다)<br><br>
-
-          <b>혼자 살면서 시골 부모님(70대, 소득 없음) 생활비를 드림</b><br>
-          &nbsp;&nbsp;나 + 아버지 + 어머니 → <b>3</b>
-        </p>
-      </div>
-
-      <div class="note">
-        <p class="note__h">8~20세 자녀 수 = <b>위에서 센 아이들 중 8살~20살만 다시 세기</b></p>
-        <p>
-          <b>부양가족 수에서 빼는 게 아닙니다.</b> 두 칸 모두 적습니다.
-          위 칸에 이미 넣은 아이를 <b>여기에 한 번 더</b> 적는 것입니다.
-          그래야 세금을 한 번 더 깎아 줍니다.
-        </p>
-        <p>
-          <b>7살 이하 아이는 여기에 넣지 않습니다.</b> 부양가족 수에는 넣고,
-          이 칸에서만 뺍니다 &mdash; 그 나이대는 <b>아동수당</b>을 따로 받기 때문에
-          세금에서 또 깎아 주지 않도록 되어 있습니다.
-          <b>자녀가 없거나 전부 7살 이하면 그냥 0 을 넣으세요.</b>
-        </p>
-        <p class="note__eg">
-          <b>아이 둘 (10살 · 5살)</b><br>
-          &nbsp;&nbsp;부양가족 수 <b>4</b> (나 + 배우자 + 10살 + 5살)<br>
-          &nbsp;&nbsp;8~20세 자녀 수 <b>1</b> &nbsp;(10살만. 5살은 빠집니다)<br><br>
-
-          <b>아이 둘 (15살 · 12살)</b><br>
-          &nbsp;&nbsp;부양가족 수 <b>4</b> · 8~20세 자녀 수 <b>2</b><br><br>
-
-          <b>아이 하나 (3살)</b><br>
-          &nbsp;&nbsp;부양가족 수 <b>3</b> · 8~20세 자녀 수 <b>0</b>
-        </p>
-        <p>
-          이 칸에 넣으면 <b>매달 세금에서 그만큼 더 빼 줍니다</b> &mdash;
-          <b>1명 20,830원 · 2명 45,830원</b>, 3명부터는 <b>1명 늘 때마다 33,330원</b>씩
-          더 빠집니다.
-        </p>
-      </div>
-
-      <div class="note note--warn">
-        <p class="note__h">회사에 신고해 둔 것과 <b>똑같이</b> 넣으세요</p>
-        <p>
-          여기 숫자를 크게 적는다고 실제로 받는 돈이 늘지는 않습니다.
-          <b>이 앱은 회사가 계산할 금액을 미리 따라 해 보는 것뿐</b>이라,
-          회사에 신고한 것과 다르게 적으면 <b>예상 실수령액만 실제와 어긋납니다.</b>
-        </p>
-        <p>
-          잘 모르겠으면 <b>급여명세서의 소득세 금액</b>과 이 앱의 소득세를 맞춰 보세요.
-          두 숫자가 같으면 제대로 넣으신 겁니다.
-        </p>
-        <details class="why">
-          <summary>이 숫자를 왜 물어보나</summary>
-          <p>
-            매달 떼는 소득세는 국세청이 만들어 둔 <b>「근로소득 간이세액표」</b> 라는
-            표에서 찾습니다. 그 표는 <b>가로가 월급, 세로가 부양가족 수</b>로 되어
-            있어서, 이 두 가지를 모르면 세금을 찾을 수가 없습니다.
-            8~20세 자녀는 표에서 찾은 금액을 <b>한 번 더 깎아 주는</b> 별도 규칙입니다.
-          </p>
-          <p>
-            표가 <b>11명까지</b>만 있어서 앱도 11까지만 받습니다.
-            그리고 매달 떼는 이 금액은 <b>미리 걷어 두는 것</b>이라, 실제 세금은
-            해마다 <b>연말정산</b>에서 다시 정산됩니다.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <!-- 3 매일 -->
-    <section id="daily" class="sec">
-      <p class="sec__step">STEP 3 · 매일</p>
-      <h2 class="sec__h">달력에서 그날을 찍기</h2>
-      <p class="sec__lead">달력에서 날짜를 누르고 상태를 고릅니다. <strong>하루에 하나만</strong> 고릅니다.</p>
-
-      <ul class="types">
-        <li><span class="tag tag--work">근무</span><p>출근한 날. 내 정보의 고정 근무시간대로 자동 계산됩니다.</p></li>
-        <li><span class="tag tag--off">휴무</span><p>쉰 날. 주말·공휴일·대체휴무 <b>전부 여기</b>입니다.</p></li>
-        <li><span class="tag tag--paid">연차</span><p>하루 유급휴가.</p></li>
-        <li><span class="tag tag--paid">반차</span><p>반나절만 근무 + 반나절 <b>유급휴가</b>. <b>하루치가 그대로 나옵니다.</b> 앞/뒤 중 어디를 일했는지 고릅니다.</p></li>
-        <li><span class="tag tag--off">반휴</span><p>반나절만 근무 + 반나절 <b>휴무</b>. 일한 <b>반나절치만</b> 나오고, 그 대신 <b>휴무를 0.5일 씁니다</b>.</p></li>
-        <li><span class="tag tag--part">조퇴</span><p>일찍 간 날. 실제 퇴근 시각을 넣습니다.</p></li>
-        <li><span class="tag tag--paid">공가</span><p>유급으로 처리됩니다.</p></li>
-        <li><span class="tag tag--unpaid">보건휴가</span><p>무급입니다 (생리휴가).</p></li>
-        <li><span class="tag tag--bad">결근</span><p>그 주 <b>주휴수당이 안 나옵니다.</b></p></li>
+      <h3>근무 정보를 바꿀 때</h3>
+      <p><span class="path">내 정보 › 근무 정보</span>에서 바꾸고 <b>적용 시작일</b>(기본 오늘)을 골라요. 그 전 날짜는 예전 값, 그날부터는 새 값으로 계산해요. 시급이 오른 달에도 날짜만 맞게 고르면 돼요.</p>
+      <ul>
+        <li>적용 시작일을 오늘보다 앞으로 고르면 "이미 입력한 날의 금액이 바뀌어요" 확인 창이 떠요.</li>
+        <li><span class="ui">변경 이력 보기</span>에서 날짜별 값을 보고, 잘못 넣은 이력은 지울 수 있어요(맨 처음 것은 못 지워요).</li>
+        <li>그날만 시간이 달랐다면 근무 정보가 아니라 하루 입력의 <span class="ui">이날만 달라요</span>로 고쳐요.</li>
       </ul>
 
-      <div class="note">
-        <p class="note__h">반차와 반휴 — 일하는 시간은 같고 돈이 다릅니다</p>
-        <p>
-          둘 다 <b>소정근로의 정확히 절반</b>만 일합니다. 갈리는 건
-          <b>쉬는 나머지 반나절이 무엇이냐</b>입니다.
-        </p>
-        <p class="note__eg">
-          8시간 근무자 · 시급 10,320원 · 16:00~20:00 을 일한 경우<br><br>
-          <b>반차</b> — 나머지 반나절이 유급휴가<br>
-          &nbsp;&nbsp;하루치 <b>82,560원</b> · 휴무 소진 없음 (연차를 0.5일 씁니다)<br><br>
-          <b>반휴</b> — 나머지 반나절이 휴무<br>
-          &nbsp;&nbsp;반나절치 <b>41,280원</b> · <b>휴무를 0.5일 씁니다</b>
-        </p>
-        <p>
-          반휴가 당장 받는 돈은 적지만, 그만큼 <b>미사용 휴무가 0.5일 줄어듭니다.</b>
-          아래 STEP 4 를 같이 보세요. 어느 쪽으로 찍을지는
-          <b>실제로 무엇을 쓰고 쉬었는지</b>에 맞추면 됩니다.
-        </p>
-      </div>
-
-      <p>
-        그날만 시간이 달랐으면 <b>실제 출퇴근·휴게 시각을 직접 고쳐 넣으면</b> 됩니다.
-        밥을 못 먹었으면 휴게를 끄면 그만큼 근무로 잡힙니다.
-      </p>
-
-      <div class="note">
-        <p class="note__h">여러 날을 한 번에 찍기</p>
-        <p>
-          달력 위 <b>「여러 날 한 번에」</b>를 누르면 날짜를 여러 개 골라
-          휴무·근무를 한 번에 찍을 수 있습니다. <b>「주말+공휴일」</b>을 누르면
-          그달 쉬는 날이 전부 선택되니, 매달 휴무 찍기가 한 번으로 끝납니다.
-          OT 도 시각이 같으면 고른 날에 한꺼번에 넣을 수 있습니다.
-        </p>
-        <p>
-          이미 찍어 둔 날이 섞여 있으면 <b>무엇이 무엇으로 바뀌는지 먼저 보여 주고</b>
-          여쭤봅니다. 휴무로 바꿔도 그날 넣어 둔 <b>OT 는 그대로 남습니다.</b>
-        </p>
-        <p>
-          <b>「미입력」</b>은 그날 <b>상태만</b> 지웁니다. OT 를 남기는 건 일부러
-          그런 것입니다 &mdash; 쉬는 날 나와서 일한 기록까지 같이 사라지면 안 되니까요.
-          <b>OT 를 지우고 싶으면 그 옆의 「미입력(OT)」</b>를 누르세요.
-          고른 날의 OT 가 <b>전부 지워집니다.</b> 그 OT 에 붙여 둔
-          <b>OT 프로모션도 같이</b> 지워집니다 (OT 가 없으면 넣을 수도 없는 항목이라,
-          남겨 두면 화면에 안 보이는 돈이 됩니다). 근태 상태와 집중응대 프로모션은
-          그대로 둡니다. <b>둘 다 지우려면 두 버튼을 차례로</b> 누르면 됩니다.
-        </p>
-        <p>
-          지우기는 <b>되돌릴 수 없어서</b> 무엇이 사라지는지 날짜별로 먼저 보여 줍니다.
-          없어질 OT 프로모션 금액도 같이 적어 주니 확인하고 누르세요.
-        </p>
-        <p>
-          <b>조퇴·반차·반휴는 한 번에 넣을 수 없습니다.</b> 조퇴는 그날 퇴근 시각이,
-          반차·반휴는 앞/뒤 어느 반쪽인지가 날마다 다르기 때문입니다.
-          이 셋은 날짜를 눌러 하루씩 넣어 주세요.
-        </p>
-      </div>
+      <h3>육아기 근로시간 단축(육단)</h3>
+      <p><span class="path">내 정보 › 근무 정보 › 육아기 근로시간 단축</span>에서 시작일·종료일과 단축한 출퇴근·휴게를 넣어요. 그 기간만 단축 시간으로 계산하고, <b>끝나는 날 다음 날부터 원래 근무로 자동</b>으로 돌아가요.</p>
+      <ul>
+        <li>한 주가 15~35시간을 벗어나면 확인 창이 떠요. 시급·식대·부양가족은 그대로예요.</li>
+        <li>진행 중에는 <span class="ui">기간 바꾸기</span> <span class="ui">일찍 끝내기</span>를 쓸 수 있어요. 끝나기 7일 전에 알려 줘요.</li>
+        <li>기간 중 한 주(일~토) OT가 12시간을 넘으면 안내가 떠요(저장은 돼요).</li>
+        <li>정부 지원금(육아기 단축 급여)은 계산하지 않아요.</li>
+      </ul>
     </section>
 
-    <!-- 4 휴무 정산 -->
-    <section id="dayoff" class="sec sec--flag">
-      <p class="sec__step sec__step--flag">STEP 4 · 제일 중요</p>
-      <h2 class="sec__h">쉰 날은 반드시 <span class="hl">휴무</span>로 찍으세요</h2>
-      <p class="sec__lead">
-        아무것도 안 찍은 날은 급여가 0원인 건 맞습니다.
-        그런데 <strong>쉰 걸로는 쳐 주지 않습니다.</strong> 이 차이가 금액을 크게 바꿉니다.
-      </p>
+    <!-- ─────────────── 4. 매일 근태 ─────────────── -->
+    <section class="sec" id="daily" aria-labelledby="daily-h">
+      <p class="sec__kicker">4 · 매일</p>
+      <h2 id="daily-h">매일 근태 찍기</h2>
+      <p class="lead">달력에서 날짜를 누르고 근태를 <b>하나</b> 고르면 끝이에요. 근무를 고르면 평소 근무 시간이 자동으로 들어가요.</p>
+      <ul>
+        <li><span class="tag tag--app">앱</span> 하루 입력 화면이 열리고, 저장하면 달력으로 돌아가요.</li>
+        <li><span class="tag tag--web">웹</span> 달력 오른쪽에 입력 칸이 열려요. 저장한 뒤 <span class="ui">‹</span> <span class="ui">›</span>로 날짜를 넘기며 계속 넣을 수 있어요.</li>
+        <li>빈 날은 근태가 미리 골라져 있지 않아요. <b>근태를 골라야 <span class="ui">저장</span>이 켜져요.</b></li>
+        <li>바꾸는 대로 아래 <b>이날 예상 (세전)</b> 금액이 바로 바뀌어요.</li>
+      </ul>
 
-      <figure class="formula">
-        <pre><code>그달 휴무일 (주말 + 공휴일)  −  '휴무'로 찍은 날  =  미사용 휴무
+      <h3>근태 10가지</h3>
+      <div class="status-list">
+        <div class="status"><span class="chip st-work">근무</span><p><b>출근한 날.</b> 평소 근무 시간대로 계산해요. 그날만 달랐으면 <span class="ui">이날만 달라요</span>로 출퇴근·휴게를 고쳐요(밥을 못 먹었으면 휴게 없음).<small>OT·프로모션 가능</small></p></div>
+        <div class="status"><span class="chip st-off">휴무</span><p><b>쉰 날.</b> 주말·공휴일·대체휴무 모두 여기예요. 급여는 0, <b>휴무 1일 사용</b>으로 세요.<small>OT·프로모션 가능(휴무날 일한 시간)</small></p></div>
+        <div class="status"><span class="chip st-paid">연차</span><p><b>유급 1일.</b> 하루 소정근로시간 × 시급이 들어가요.<small>OT 가능</small></p></div>
+        <div class="status"><span class="chip st-paid">반차</span><p>반나절 근무 + 반나절 <b>유급휴가</b> → <b>하루치 그대로</b>. 연차 0.5일 사용.<small>앞/뒤 반쪽 선택 · OT 가능</small></p></div>
+        <div class="status"><span class="chip st-off">반휴</span><p>반나절 근무 + 반나절 <b>휴무</b> → 일한 반쪽만 받고 <b>휴무 0.5일 사용</b>.<small>앞/뒤 반쪽 선택 · OT 가능</small></p></div>
+        <div class="status"><span class="chip st-early">조퇴</span><p><b>일찍 간 날.</b> 실제 퇴근 시각을 넣어요. 못 채운 시간만 빠져요.<small>OT 불가 · 프로모션 가능</small></p></div>
+        <div class="status"><span class="chip st-paid">공가</span><p><b>유급 1일.</b><small>OT 가능</small></p></div>
+        <div class="status"><span class="chip st-paid">경조</span><p><b>유급 1일.</b> 경조사 휴가예요.<small>OT 가능</small></p></div>
+        <div class="status"><span class="chip st-off">보건</span><p><b>보건휴가(생리휴가).</b> 무급이지만 결근은 아니에요.<small>OT·프로모션 불가</small></p></div>
+        <div class="status"><span class="chip st-abs">결근</span><p><b>무급, 그 주 주휴수당 없음.</b> 저장할 때 확인 창이 떠요.<small>OT·프로모션 불가(넣어 둔 것도 지워짐)</small></p></div>
+      </div>
+      <p class="small muted">밤을 넘기는 근무는 <b>출근한 날짜</b>에 찍어요. 앞으로 일할 날(예정 근무)도 미리 넣을 수 있어요.</p>
 
-미사용 휴무 × ( 1일 소정근로시간 × 시급 × 1.5
-              + 야간 시간 × 시급 × 0.5 )  =  미사용 휴무 수당</code></pre>
-      </figure>
+      <h3>반차와 반휴 — 일하는 시간은 같고 돈이 달라요</h3>
+      <p>반쪽은 <b>휴게 시간을 기준으로</b> 나눠요. 앞 반쪽 = 출근~휴게 시작, 뒤 반쪽 = 휴게 끝~퇴근. 반쪽에는 휴게가 없어요. 그래서 근무 시간대에 따라 앞뒤 길이가 다를 수 있어요.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>시급 10,320원 예시</th><th>반쪽</th><th class="num">반차</th><th class="num">반휴</th></tr></thead>
+          <tbody>
+            <tr><th rowspan="2">09:00~18:00<br><span class="muted small">휴게 13:00~14:00</span></th><td>앞 09:00~13:00 (4시간)</td><td class="num">82,560</td><td class="num">41,280</td></tr>
+            <tr><td>뒤 14:00~18:00 (4시간)</td><td class="num">82,560</td><td class="num">41,280</td></tr>
+            <tr><th rowspan="2">16:00~01:00<br><span class="muted small">휴게 21:00~22:00</span></th><td>앞 16:00~21:00 (5시간)</td><td class="num">82,560</td><td class="num">51,600</td></tr>
+            <tr><td>뒤 22:00~01:00 (3시간, 전부 야간)</td><td class="num">98,040</td><td class="num">46,440</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>반차</b>는 쉬는 반쪽을 유급으로 채워서 하루치(8시간분)가 고정이에요. 뒤 반쪽이 밤에 걸리면 야간 가산(이 예시 15,480원)이 더 붙어요.</li>
+        <li><b>반휴</b>는 일한 시간만큼만 받고, 휴무를 0.5일 쓴 걸로 세요. 그만큼 월말 <a href="#dayoff">휴무 정산</a>에서 남은 휴무가 0.5일 줄어요.</li>
+        <li>받는 돈을 보고 고르는 게 아니라 <b>실제로 무엇을 쓰고, 어느 쪽을 일했는지</b>에 맞춰 고르세요. 쉬는 반쪽에 나와서 일했다면 그 시간은 OT로 넣어요.</li>
+      </ul>
 
-      <p>
-        쉬어 놓고 안 찍으면 <b>안 쉰 걸로 잡혀서</b> 미사용 휴무가 부풀고,
-        수당이 실제보다 훨씬 크게 나옵니다. 급여 화면의 「미사용 휴무」 일수가
-        실제로 반납한 휴무 수와 맞는지 꼭 확인하세요.
-      </p>
+      <h3>조퇴 · 결근</h3>
+      <ul>
+        <li><b>조퇴</b>: 평소 09:00~18:00인데 15:00에 갔다면 실제 퇴근에 15:00을 넣어요 → 5시간 근무로 계산(이 예시 51,600원). 퇴근 시각을 평소와 같게 두면 "퇴근 시각이 평소와 같아요" 확인 창이 떠요.</li>
+        <li><b>결근</b>: 그 주(일~토) 기간과 없어지는 주휴수당 금액을 보여 주고 물어봐요. 쉬는 날이었다면 결근이 아니라 <b>휴무</b>를 골라 주세요.</li>
+      </ul>
 
-      <div class="note">
-        <p class="note__h">미사용이 0.5일이면 수당도 절반입니다</p>
-        <p>
-          반휴를 쓰면 소진이 0.5일 단위로 잡히니 미사용도 <b>0.5일</b>이 될 수 있습니다.
-          그때는 <b>기본 1.5배도, 야간가산도 똑같이 절반</b>이 됩니다.
-        </p>
-        <p class="note__eg">
-          16:00~01:00 · 휴게 21:00~22:00 · 시급 10,320원 (야간 3시간)<br><br>
-          미사용 <b>1일</b> &nbsp; 8h×1.5 + 3h×0.5 &nbsp;→&nbsp; <b>139,320원</b><br>
-          미사용 <b>0.5일</b> 4h×1.5 + 1.5h×0.5 &nbsp;→&nbsp; <b>69,660원</b>
-        </p>
-        <p>
-          반휴를 <b>앞 반쪽으로 찍든 뒤 반쪽으로 찍든 미사용 수당은 같습니다.</b>
-          미사용은 특정 날짜에 붙는 값이 아니라
-          <b>「그달에 받아야 할 휴무 중 못 받은 나머지」</b>라서 어느 반쪽인지가 없기
-          때문입니다. 앞/뒤 선택은 <b>반휴를 찍은 그날의 급여</b>를 가릅니다 —
-          뒤 반쪽은 밤 시간에 걸려 야간수당이 붙습니다.
-        </p>
+      <h3>공휴일</h3>
+      <div class="box box--info">
+        <span class="box__t">공휴일도 휴무 중 하루예요</span>
+        <p>근무로 스케줄됐으면 <span class="chip st-work">근무</span>(평일과 같은 1배), 쉬었으면 <span class="chip st-off">휴무</span>, 휴무였는데 불려 나왔으면 <span class="chip st-off">휴무</span> + OT(1.5배)로 넣어요.</p>
+        <p>공휴일에 일하고 나중에 대체휴무로 쉰 날은 그날 <b>휴무</b>로 찍으면 돼요. 대체휴무를 못 받으면 그 휴무가 남아서 월말 휴무 정산에서 1.5배로 받아요.</p>
+      </div>
+      <ul>
+        <li>달력에 공휴일은 날짜가 빨간색이고 이름(성탄절 등)이 보여요.</li>
+        <li>평일 공휴일에 휴무로 쉰 날이 있으면, 급여 명세에 <b>법 기준 참고</b> 회색 상자가 떠요. 법(상시근로자 5인 이상) 기준으로는 그날이 유급휴일이라 더 받을 수 있는 금액을 보여 주는 참고용이고, 합계에는 더하지 않아요.</li>
+      </ul>
+
+      <h3>쉬는 날 나와서 일했다면</h3>
+      <div class="cards cards--2">
+        <div class="card">
+          <h3>스케줄이 바뀌어 출근, 나중에 쉼</h3>
+          <p>그날은 <span class="chip st-work">근무</span>(1배), 나중에 쉰 날을 <span class="chip st-off">휴무</span>로 찍어요. 못 쉬면 휴무가 남아 월말에 1.5배로 받아요.</p>
+        </div>
+        <div class="card">
+          <h3>쉬는 날 불려 나옴(특근)</h3>
+          <p>그날은 <span class="chip st-off">휴무</span>로 찍고 일한 시간을 <b>OT</b>로 넣어요. 일한 시간 전부 1.5배(밤 10시~아침 6시는 2.0배)이고, 휴무는 쓴 걸로 세요.</p>
+        </div>
+      </div>
+      <div class="box box--warn">
+        <span class="box__t">특근을 '근무'로 찍지 마세요</span>
+        <p>특근 날을 휴무로 안 찍으면 그 하루가 월말에 <b>못 쉰 휴무</b>로도 남아서 같은 날을 두 번 받는 금액이 나와요.</p>
+        <p class="small">예) 16:00~01:00 · 휴게 21:00~22:00 · 시급 10,320원인 사람이 쉬는 날 불려 나옴 → <b>휴무</b> + OT 두 건(16:00~21:00, 22:00~01:00) = <b>139,320원</b>. 휴게는 OT에서 자동으로 빠지지 않으니, 16:00~01:00 한 건으로 넣으면 154,800원으로 많게 잡혀요.</p>
       </div>
 
-      <div class="note">
-        <p class="note__h">'휴무로 찍은 날' 에 들어가는 것</p>
-        <p>
-          <b>휴무</b>는 1일, <b>반휴</b>는 0.5일로 셉니다. 그래서 이 숫자는
-          <b>11.5일</b>처럼 나올 수 있습니다.
-        </p>
-        <p>
-          <b>연차·반차·공가·보건휴가·결근은 여기 안 들어갑니다.</b> 쉰 날인 건
-          맞지만 휴무를 쓴 것이 아니라 각자 다른 휴가를 쓴 것이라서입니다.
-          <b>아무것도 안 찍은 날도 안 들어갑니다</b> — 이게 제일 자주 놓치는 부분입니다.
-        </p>
+      <h3>지우기 · 나가기</h3>
+      <p>기록이 있는 날은 <span class="ui">이날 기록 지우기</span>로 미입력 상태로 돌릴 수 있어요(확인 창). 바꾸고 저장하지 않은 채 나가면 "저장하지 않고 나갈까요?"를 물어봐요.</p>
+    </section>
+
+    <!-- ─────────────── 5. OT · 프로모션 ─────────────── -->
+    <section class="sec" id="ot" aria-labelledby="ot-h">
+      <p class="sec__kicker">5 · 하루 입력 안에서</p>
+      <h2 id="ot-h">OT · 프로모션</h2>
+
+      <h3>OT(연장근로)</h3>
+      <p>하루 입력의 OT에서 <span class="ui">+ 추가</span>를 누르고 시작·끝 시각을 넣어요. 하루에 여러 건 넣을 수 있고, 메모(50자)도 남길 수 있어요. 줄마다 "2시간 · 1.5배", 밤에 걸리면 "야간 1시간 포함"처럼 보여요.</p>
+      <div class="cards cards--2">
+        <div class="card"><h3>1.5배</h3><p>넣은 OT 시간 전부</p></div>
+        <div class="card"><h3>2.0배</h3><p>그중 밤 10시~아침 6시에 걸친 시간(1.5배 + 야간 0.5배)</p></div>
+      </div>
+      <ul>
+        <li>시각은 1분 단위로 넣을 수 있고, 새로 고를 때 분은 <b>00분</b>부터 시작해요.</li>
+        <li><b>근무 시간과 겹치면 저장되지 않아요.</b> 예: "OT가 근무 시간과 겹쳐요 · 18:00 이후로 넣어 주세요". OT끼리 겹쳐도 안 돼요.</li>
+        <li><b>휴게는 OT에서 자동으로 빠지지 않아요.</b> 중간에 쉬었으면 그 구간을 빼고 두 건으로 나눠 넣어요.</li>
+        <li>휴무·연차·공가·경조·반차·반휴 날에도 넣을 수 있어요. <b>조퇴·보건·결근</b> 날에는 넣을 수 없어요.</li>
+      </ul>
+      <p class="small">예) 09:00~18:00 근무 + OT 18:00~20:00, 시급 10,320원 → 근무 82,560 + OT 30,960 = 이날 <b>113,520원</b>.</p>
+
+      <h3>프로모션</h3>
+      <p>시간당 금액이 붙는 시간대에 넣어요. 하루 입력의 프로모션에서 <span class="ui">+ 추가</span>를 누르고:</p>
+      <ol>
+        <li><b>시간대</b>를 골라요(1시간 단위, 여러 개 가능). 그날 일한 시간대(근무 + OT)만 고를 수 있어요.</li>
+        <li><b>종류</b>를 골라요: <span class="ui">집중응대</span> 또는 <span class="ui">OT 프로모션</span>.</li>
+        <li><b>시간당 금액</b>을 넣어요. 최근에 쓴 금액이 버튼으로 떠서 눌러 고를 수 있어요.</li>
+      </ol>
+      <ul>
+        <li>"2시간 · 10,000원 추가"처럼 합계가 보여요. 종류나 금액이 다르면 따로 한 건씩 더 추가해요.</li>
+        <li>같은 시간대에 같은 종류를 두 번 넣을 수는 없어요. 집중응대와 OT 프로모션은 같은 시간에 같이 넣을 수 있어요.</li>
+        <li>프로모션은 세금이 붙는 돈이라 4대보험·소득세 계산에 함께 들어가요. 보건·결근 날에는 넣을 수 없어요.</li>
+      </ul>
+    </section>
+
+    <!-- ─────────────── 6. 여러 날 ─────────────── -->
+    <section class="sec" id="bulk" aria-labelledby="bulk-h">
+      <p class="sec__kicker">6 · 한 번에</p>
+      <h2 id="bulk-h">여러 날 입력</h2>
+      <p class="lead">같은 근태를 여러 날에 한 번에 찍어요. 매달 휴무 찍기가 훨씬 빨라져요.</p>
+      <ul>
+        <li>들어가는 곳: <span class="tag tag--app">앱</span> 달력 위 메뉴 › <span class="ui">여러 날 한 번에 입력</span> / <span class="tag tag--web">웹</span> 달력 위 <span class="ui">여러 날 한 번에 입력</span></li>
+        <li>날짜를 하나씩 눌러 골라요. <span class="tag tag--web">웹</span>은 끌어서 범위로 고를 수도 있어요. 이미 입력한 날에는 점이 찍혀 있어요.</li>
+        <li>빠른 선택: <span class="ui">평일 전체</span>(월~금, 공휴일 빼고) <span class="ui">주말 전체</span> <span class="ui">미입력 날만</span> <span class="ui">선택 해제</span></li>
+        <li>근태: 근무 · 휴무 · 연차 · 공가 · 경조 · 보건휴가 · 결근 · 지우기. 근무를 고르면 그날의 평소 근무 시간으로 들어가요.</li>
+        <li>마지막으로 <span class="ui">10일에 '근무' 적용</span>처럼 생긴 버튼을 눌러요.</li>
+      </ul>
+      <div class="box box--warn">
+        <span class="box__t">이미 입력한 날을 고르면 덮어써요</span>
+        <p>"이미 입력한 3일이 덮어써져요 · OT·프로모션도 지워져요"처럼 날짜를 보여 주고 물어봐요. 확인하고 눌러 주세요.</p>
+      </div>
+      <p class="small"><b>반차·반휴·조퇴</b>, 그리고 <b>OT·프로모션</b>은 날마다 달라서 여러 날 입력에는 없어요. 하루 입력에서 날짜별로 넣어 주세요. 평일 공휴일은 <span class="ui">주말 전체</span>에 들어가지 않으니 따로 찍어 주세요.</p>
+    </section>
+
+    <!-- ─────────────── 7. 추가수당 · OT 목표 ─────────────── -->
+    <section class="sec" id="extra" aria-labelledby="extra-h">
+      <p class="sec__kicker">7 · 달마다 한 번</p>
+      <h2 id="extra-h">이달 추가수당 · OT 목표</h2>
+      <p>들어가는 곳: 급여 명세의 <span class="ui">이달 추가수당 ›</span>, <span class="tag tag--web">웹</span>은 달력 오른쪽 요약에서도.</p>
+
+      <h3>이달 추가수당</h3>
+      <p>능력수당·인센티브·분기 프로모션·근속 프로모션·저차월 프로모션처럼 <b>근태로 계산할 수 없는 돈</b>은 회사 명세서를 보고 직접 넣어요. 목록에 없으면 <span class="ui">직접 입력</span>으로 이름을 적어요.</p>
+      <ul>
+        <li>세금이 붙는 돈이라 4대보험·소득세 계산에 함께 들어가요.</li>
+        <li>못 받은 달은 비워 두면 돼요. 하루 입력의 '프로모션'과는 이름만 비슷한 다른 항목이에요.</li>
+      </ul>
+
+      <h3>OT 목표 — 정하고 싶은 분만</h3>
+      <p>이번 달 채우려는 OT 시간을 넣어 두면 "지금 3시간 · 17시간 남았어요"처럼 보여 줘요. <span class="tag tag--web">웹</span> 달력 오른쪽에도 "OT 목표 3 / 20시간"으로 보여요.</p>
+      <ul>
+        <li><b>급여와는 무관해요.</b> 채우든 못 채우든 지급액은 같아요.</li>
+        <li>달마다 따로 정해요. 0으로 저장하면 목표가 없어져요.</li>
+      </ul>
+    </section>
+
+    <!-- ─────────────── 8. 휴무 정산 ─────────────── -->
+    <section class="sec" id="dayoff" aria-labelledby="dayoff-h">
+      <p class="sec__kicker">8 · 제일 중요 <span class="pill">중요</span></p>
+      <h2 id="dayoff-h">휴무 정산이란?</h2>
+      <p class="lead">그달 쉬어야 할 휴무를 다 못 쉬면, 못 쉰 날만큼 <b>1.5배</b>로 받는 항목이에요. 그래서 <b>쉰 날은 반드시 '휴무'로 찍어야</b> 맞게 나와요.</p>
+
+      <div class="formula">공식 휴무 = 그달 <b>토·일</b> + <b>공휴일·대체공휴일·임시공휴일</b> (겹치면 한 번만)
+사용 휴무 = <b>'휴무'</b> 1일 + <b>'반휴'</b> 0.5일
+남은 휴무 = 공식 휴무 − 사용 휴무 (0보다 작으면 0)
+
+휴무 정산 수당 = 남은 휴무 × ( 하루 소정시간 × 시급 × <b>1.5</b> + 하루 소정 중 야간시간 × 시급 × <b>0.5</b> )</div>
+
+      <div class="box box--flag">
+        <span class="box__t">아무것도 안 찍은 날은 '쉰 날'로 쳐 주지 않아요</span>
+        <p>안 찍은 날은 급여가 0원이지만 휴무를 쓴 걸로도 안 세요. 그리고 그달에 <b>미입력 날이 하루라도 있으면</b> 휴무 정산은 계산하지 않고 "미입력 N일을 채우면 계산돼요"라고만 보여 줘요. 쉰 날을 전부 휴무로 찍어야 정산이 열려요.</p>
       </div>
 
-      <div class="note">
-        <p class="note__h">야간 근무자는 야간수당이 같이 붙습니다</p>
-        <p>
-          못 쉰 휴무 하루는 <b>「하루 일한 것」으로 환산</b>하는 항목입니다.
-          그래서 근무시간대가 밤 10시~새벽 6시에 걸치는 분은 그 시간만큼
-          야간가산 0.5배가 같이 붙습니다. 휴게시간은 빠집니다.
-        </p>
-        <p class="note__eg">
-          예) 16:00~01:00 · 휴게 21:00~22:00 · 시급 10,320원 → 야간 3시간<br>
-          8시간 × 10,320 × 1.5 = 123,840원 <b>+</b> 3시간 × 10,320 × 0.5 = 15,480원
-          <b>= 하루 139,320원</b>
-        </p>
-        <p>낮에만 일하는 분은 야간이 0시간이라 달라지는 것이 없습니다.</p>
+      <h3>언제 금액이 나오나요?</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>때</th><th>급여 명세에 보이는 것</th></tr></thead>
+          <tbody>
+            <tr><th>그달 중간</th><td>금액 대신 <b>"월말 반영 · 남은 휴무 N일"</b>. 달 중간 예상액이 부풀지 않게 하려고요.</td></tr>
+            <tr><th>그달이 끝났는데<br>미입력 날이 있음</th><td>"미입력 N일을 채우면 계산돼요"(금액 0)</td></tr>
+            <tr><th>그달이 끝나고<br>다 찍음</th><td>휴무 정산 금액</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <!-- 계산기 -->
-      <div class="calc" id="calc">
-        <p class="calc__h">직접 넣어 보기</p>
-        <p class="calc__sub">숫자를 바꾸면 아래 결과가 바로 바뀝니다.</p>
+      <h3>무엇이 '사용 휴무'에 들어가나요?</h3>
+      <ul>
+        <li><b>휴무는 1일, 반휴는 0.5일</b>로 세요. 그래서 11.5일처럼 나올 수 있어요.</li>
+        <li>연차·반차·공가·경조·보건·결근은 안 들어가요. 쉰 건 맞지만 휴무가 아니라 다른 휴가를 쓴 거예요.</li>
+        <li>공식 휴무보다 더 쉬었으면 <b>0원</b>이에요. 깎이지는 않아요.</li>
+        <li>입사한 달은 <b>근무 시작일 이후</b> 날짜만 세요.</li>
+      </ul>
 
+      <h3>야간 근무자는 야간분도 같이 받아요</h3>
+      <p>못 쉰 휴무 하루를 "하루 일한 것"으로 바꿔 주는 항목이라, 평소 근무 시간이 밤 10시~아침 6시에 걸치면 그 시간만큼 야간 가산 0.5배가 같이 붙어요. 휴게 시간은 빼고 세요. 하루 소정시간은 (퇴근 − 출근 − 휴게)이고 <b>최대 8시간</b>이에요.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>시급 10,320원 예시</th><th class="num">못 쉰 휴무 1일</th><th class="num">0.5일</th></tr></thead>
+          <tbody>
+            <tr><th>09:00~18:00 · 휴게 13~14 <span class="muted small">(야간 0시간)</span></th><td class="num">123,840</td><td class="num">61,920</td></tr>
+            <tr><th>16:00~01:00 · 휴게 21~22 <span class="muted small">(야간 3시간)</span></th><td class="num">139,320</td><td class="num">69,660</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">16:00~01:00 계산: 8시간 × 10,320 × 1.5 = 123,840 + 3시간 × 10,320 × 0.5 = 15,480 → 139,320원</p>
+
+      <div class="calc" aria-labelledby="calc-h">
+        <p class="calc__head" id="calc-h">직접 넣어 보기</p>
+        <p class="small muted">숫자를 바꾸면 결과가 바로 바뀌어요. 계산기와 같은 식이에요.</p>
         <div class="calc__grid">
-          <label>시급 <span>원</span>
-            <input type="number" id="cWage" value="10320" min="0" step="10" inputmode="numeric">
-          </label>
-          <label>1일 소정근로 <span>시간</span>
-            <input type="number" id="cHours" value="8" min="0" max="24" step="0.5" inputmode="decimal">
-          </label>
-          <label>그중 야간 (22~06시) <span>시간</span>
-            <input type="number" id="cNight" value="0" min="0" max="24" step="0.5" inputmode="decimal">
-          </label>
-          <label>그달 휴무일 <span>일</span>
-            <input type="number" id="cOfficial" value="11" min="0" max="31" step="1" inputmode="numeric">
-          </label>
-          <label>'휴무'로 찍은 날 <span>일</span>
-            <input type="number" id="cUsed" value="8" min="0" max="31" step="1" inputmode="numeric">
-          </label>
+          <div><label for="cWage">시급</label><div class="field"><input id="cWage" type="number" inputmode="numeric" min="0" step="10" value="10320"><span class="unit">원</span></div></div>
+          <div><label for="cHours">하루 소정시간 (최대 8)</label><div class="field"><input id="cHours" type="number" inputmode="decimal" min="0" max="8" step="0.5" value="8"><span class="unit">시간</span></div></div>
+          <div><label for="cNight">그중 야간(22~06시)</label><div class="field"><input id="cNight" type="number" inputmode="decimal" min="0" max="16" step="0.5" value="3"><span class="unit">시간</span></div></div>
+          <div><label for="cOfficial">그달 공식 휴무</label><div class="field"><input id="cOfficial" type="number" inputmode="numeric" min="0" max="31" step="1" value="9"><span class="unit">일</span></div></div>
+          <div><label for="cUsed">휴무로 찍은 날 (반휴 0.5)</label><div class="field"><input id="cUsed" type="number" inputmode="decimal" min="0" max="31" step="0.5" value="8"><span class="unit">일</span></div></div>
         </div>
-
-        <output class="calc__out" id="cOut" for="cWage cHours cNight cOfficial cUsed"></output>
-      </div>
-
-      <div class="note">
-        <p class="note__h">쉬는 날인데 나와서 일했다면</p>
-        <p>
-          그날은 <b>휴무</b>로 찍고, 일한 시간을 <b>OT</b>에 넣습니다.
-          <b>근무로 찍지 않습니다.</b> 휴무라서 기본급은 안 붙고, OT가 1.5배로
-          지급합니다(야간이면 가산이 더 붙습니다).
-        </p>
-        <p class="note__eg">
-          예) 16:00~01:00 · 휴게 21:00~22:00 · 시급 10,320원<br>
-          OT를 <b>16:00~21:00</b> + <b>22:00~01:00</b> 두 건으로 → <b>139,320원</b>
-        </p>
-        <p>
-          휴게시간은 OT에서 자동으로 빠지지 않습니다. 위처럼 <b>휴게 구간을 빼고
-          두 건으로 나눠</b> 넣으세요. 한 건으로 통으로 넣으면 9시간이 잡혀
-          실제보다 많게 계산됩니다.
-        </p>
-        <details class="why">
-          <summary>왜 「근무」가 아니라 「휴무」인가</summary>
-          <p>
-            미사용 휴무 수당 1일치와 OT로 넣은 하루치는 <b>금액이 정확히 같습니다.</b>
-            식이 같기 때문입니다 — 둘 다 <code>소정근로 × 1.5 + 야간 × 0.5</code>.
-          </p>
-          <p>
-            그래서 이 둘은 <b>서로 대체재지 더하는 것이 아닙니다.</b> 나와서 일한
-            날을 휴무로 안 찍으면 그 하루가 미사용 휴무로도 남아 <b>같은 하루를
-            두 번</b> 받게 됩니다. 실제 급여와 크게 어긋나니 꼭 휴무로 찍어 주세요.
-          </p>
-          <p>
-            나중에 대체휴무를 받아 평일에 쉬면 그 평일도 <b>휴무</b>로 찍으시면
-            됩니다. 그것 말고 따로 신경 쓰실 건 없습니다.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <!-- 5 OT -->
-    <section id="ot" class="sec">
-      <p class="sec__step">STEP 5</p>
-      <h2 class="sec__h">OT (연장근로) 넣기</h2>
-
-      <ul class="bullets">
-        <li>
-          <b>+ OT 추가</b>를 눌러 시작~종료 시각을 넣습니다. 기본값은 <b>항상 00분</b>이고
-          1시간짜리로 들어가 있으니 실제에 맞게 고치면 됩니다.
-          앞 OT를 <b>18:35</b>처럼 끝내도 다음 OT는 <b>19:00</b>부터 잡힙니다.
-        </li>
-        <li><b>하루에 여러 건</b> 넣을 수 있습니다 (오전 1시간 + 오후 1시간 등).</li>
-        <li>근태 상태와 상관없습니다 — 휴무로 찍은 날에 OT만 넣거나, 연차 쓴 날 OT를 해도 각각 잡힙니다.</li>
-        <li><b>결근</b>으로 찍은 날에는 넣을 수 없습니다.</li>
-        <li>
-          <b>휴게시간은 자동으로 안 빠집니다.</b> 넣은 시간 그대로 계산하니,
-          중간에 쉬었다면 그 구간을 빼고 <b>두 건으로 나눠</b> 넣으세요.
-        </li>
-      </ul>
-
-      <div class="rates">
-        <div class="rate"><b>1.5<span>배</span></b><p>넣은 OT 시간 전부</p></div>
-        <div class="rate rate--night"><b>2.0<span>배</span></b><p>그중 야간(22:00~06:00)에 걸린 시간</p></div>
-      </div>
-
-      <p class="small">
-        근무시간과 겹치게 넣으면 저장되지 않고 어디가 겹쳤는지 알려 줍니다.
-        겹친 부분만 고쳐서 다시 저장하시면 됩니다.
-      </p>
-
-      <div class="note" id="ottarget">
-        <p class="note__h">이달 OT 목표 — 정하고 싶은 분만</p>
-        <p>
-          달력 화면의 <b>「이달 OT 목표」</b>에 이번 달 채우려는 시간을 넣어 두면,
-          지금까지 한 OT와 견줘 <b>달성 · 미달 · 초과</b>를 시간·분까지 보여 줍니다.
-          시간과 분을 따로 넣습니다.
-        </p>
-        <p class="note__eg">
-          목표 <b>32시간</b> · 지금까지 <b>20시간 30분</b><br>
-          → <b>미달</b> &nbsp; 11시간 30분 남았습니다 (64%)<br><br>
-          목표 <b>32시간</b> · 지금까지 <b>34시간 15분</b><br>
-          → <b>초과</b> &nbsp; 목표보다 2시간 15분 더 했습니다
-        </p>
-        <p>
-          <b>달마다 따로 정합니다.</b> 8월에 정해 둔 목표가 9월로 따라오지 않습니다.
-          안 정하셔도 됩니다 — 정하지 않으면 안내 한 줄만 뜹니다. 없애려면
-          <b>「목표 없애기」</b>를 누르거나 0으로 저장하세요.
-        </p>
-        <p>
-          <b>급여에는 아무 영향이 없습니다.</b> 목표를 채우든 못 채우든 지급액은
-          똑같습니다. 순전히 본인이 보려고 적는 숫자입니다.
-        </p>
-        <p class="small">
-          견주는 시간은 <b>급여에 잡히는 연장근로 시간</b>입니다 — 겹치게 넣은 OT는
-          한 번만 세고, 근무시간과 겹친 부분과 <b>결근</b>으로 찍은 날의 OT는 빠집니다.
-          그래서 급여 화면의 연장근로 시간과 항상 같은 숫자가 나옵니다.
-        </p>
-      </div>
-    </section>
-
-    <!-- 6 프로모션 -->
-    <section id="promo" class="sec">
-      <p class="sec__step">STEP 6</p>
-      <h2 class="sec__h">프로모션</h2>
-      <p class="sec__lead">금액이 붙은 <strong>시간대에만</strong> 넣습니다. 1시간 단위입니다.</p>
-
-      <div class="split">
-        <div class="split__box">
-          <h3>집중응대 프로모션</h3>
-          <p>집중 응대구간에 달성했을 때 넣습니다. 근태 상태와 무관합니다.</p>
-        </div>
-        <div class="split__box">
-          <h3>OT 프로모션</h3>
-          <p>OT 진행 중일 때 넣습니다. <b>그날 OT 기록이 있어야</b> 입력칸이 나옵니다.</p>
+        <div class="calc__out" id="cOut" aria-live="polite">
+          <span class="r"><span>스크립트가 꺼져 있으면 계산 결과가 보이지 않아요.</span></span>
         </div>
       </div>
-
-      <p>같은 시간에 둘 다 넣을 수도 있습니다. 둘 다 과세 대상이라 급여에 합산됩니다.</p>
-
-      <div class="note">
-        <p class="note__h">입력칸은 그날 <b>일한 시간</b>에만 나옵니다</p>
-        <p>
-          근무시간과 OT 시간에 해당하는 칸만 보입니다. 그 밖의 시간에 넣어야 하면
-          <b>「전체 24시간 보기」</b>를 누르세요.
-        </p>
-        <p>
-          <b>반차·반휴를 고른 날도 나옵니다.</b> 예전에는 이 두 상태에서 칸이 아예
-          안 나와서, 그 시간에 프로모션을 받아도 넣을 데가 없었습니다. 고쳤습니다.
-        </p>
-      </div>
     </section>
 
-    <!-- 7 추가수당 -->
-    <section id="extra" class="sec">
-      <p class="sec__step">STEP 7 · 달마다 한 번</p>
-      <h2 class="sec__h">이달 추가수당</h2>
-      <p class="sec__lead">
-        근태로는 계산할 수 없는 수당이 있습니다. 달력 화면 아래 <b>「이달 추가수당」</b>에
-        <strong>명세서를 보고 직접</strong> 넣으세요.
-      </p>
-      <p>
-        능력수당·인센티브·분기 프로모션·근속 프로모션처럼 등급이나 실적으로 정해지는 항목들입니다.
-        시간에 비례하지 않으니 시스템이 알 방법이 없습니다.
-        <b>못 받은 달은 비워 두거나 0원으로 두면</b> 됩니다.
-      </p>
-      <p class="small">
-        여기 넣은 금액도 과세 대상이라 4대보험·소득세 계산에 함께 들어갑니다.
-        위 <a href="#promo">프로모션</a>과는 이름만 비슷할 뿐 별개 항목입니다.
-      </p>
-    </section>
+    <!-- ─────────────── 9. 급여 명세 ─────────────── -->
+    <section class="sec" id="payroll" aria-labelledby="payroll-h">
+      <p class="sec__kicker">9 · 급여 명세 탭</p>
+      <h2 id="payroll-h">급여 명세 보는 법</h2>
+      <p class="lead">매달 <b>1일~말일</b>을 기준으로 계산해요. 맨 위에 "회사 공식 명세서가 아닌 예상액이에요 · ○월 ○일까지 입력한 근태 기준"이 보여요.</p>
 
-    <!-- 8 급여 -->
-    <section id="payroll" class="sec">
-      <p class="sec__step">STEP 8</p>
-      <h2 class="sec__h">급여 보기 · PDF 저장</h2>
-      <p class="sec__lead">상단 <b>급여</b> 탭입니다. 그달 1일~말일 기준으로 계산합니다.</p>
-
-      <div class="tablewrap">
-        <table class="tbl">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>위에서부터</th><th>보이는 것</th></tr></thead>
           <tbody>
-            <tr><td><b>맨 위</b></td><td>세전 · 공제 · 실수령액</td></tr>
-            <tr><td><b>지급 내역</b></td><td>기본급 · 연장 · 야간 · 주휴 · 미사용 휴무 · 프로모션 · 추가수당</td></tr>
-            <tr><td><b>공제 내역</b></td><td>국민연금 · 건강보험 · 장기요양 · 고용보험 · 소득세 · 지방소득세</td></tr>
-            <tr><td><b>아래쪽</b></td><td>근무 요약, 주휴수당 주별 내역, <b>일별 내역</b></td></tr>
+            <tr><th>예상 실수령액</th><td>세전 / 공제</td></tr>
+            <tr><th>지급 내역</th><td>기본급 · 식대 · 연장수당 · 야간수당 · 유급휴가 · 주휴수당 · 휴무 정산 · 프로모션 · 이달 추가수당</td></tr>
+            <tr><th>공제 내역</th><td>국민연금 · 건강보험 · 장기요양 · 고용보험 · 소득세 · 지방소득세</td></tr>
+            <tr><th>아래쪽</th><td>주휴수당 주별 · 일별 내역</td></tr>
           </tbody>
         </table>
       </div>
+      <ul>
+        <li>0원인 줄은 앱에서는 숨기고, 웹에서는 회색으로 보여요.</li>
+        <li><b>줄을 누르면 계산식 풀이</b>가 떠요(예: "72시간 × 10,320원 = 743,040원"). 공제 줄도 요율·기준을 보여 줘요.</li>
+        <li><b>일별 내역</b>은 입력한 날만 날짜·근태·근무·OT·야간·프로모션·금액을 보여 주고, 누르면 그날 하루 입력으로 가요. 회사 급여와 차이가 날 때 어디서 벌어졌는지 찾기 좋아요.</li>
+        <li><span class="ui">‹</span> <span class="ui">›</span>로 다른 달을 봐요(지금부터 이전 24개월 ~ 다음 12개월).</li>
+      </ul>
 
-      <p>
-        일별 내역에서 <b>자세히</b>를 누르면 그날 몇 시에 무엇으로 얼마가 붙었는지까지 펼쳐집니다.
-        회사 급여와 차이가 날 때 어디서 벌어졌는지 짚어 보기 좋습니다.
-      </p>
-
-      <div class="note note--warn">
-        <p class="note__h">달 중간에는 금액이 실제보다 크게 나옵니다</p>
-        <p>
-          아직 안 찍은 날이 있으면 그 날들의 휴무가 전부 &lsquo;안 쉰 날&rsquo;로
-          잡혀서 <b>미사용 휴무 수당</b>이 부풀어 보입니다. 급여 화면 맨 위에
-          <b>안 찍은 날이 며칠인지</b> 알려 주고, 해당 항목에 <b>&lsquo;잠정&rsquo;</b>
-          표시가 붙습니다. 남은 날을 찍을수록 줄어드니 놀라지 마세요.
-        </p>
+      <div class="box box--warn">
+        <span class="box__t">달 중간에는 실제보다 적게 보여요</span>
+        <p>입력한 날까지만 더하고, 휴무 정산은 "월말 반영"이고, 아직 안 끝난 주의 주휴는 "예정"이라 금액에 안 들어가요. 4대보험·세금도 지금까지의 금액 기준이에요. 남은 날을 찍을수록, 달이 끝날수록 맞춰져요.</p>
       </div>
 
-      <div class="note note--good">
-        <p class="note__h">PDF로 저장하기</p>
-        <p>
-          <b>「PDF 저장 / 인쇄」</b>를 누르면 인쇄창이 뜹니다.
-          프린터 대신 <b>PDF로 저장</b>을 고르면 파일로 받습니다.
-        </p>
-        <details class="why">
-          <summary>휴대폰에서 눌러도 아무 반응이 없다면</summary>
-          <p>
-            카카오톡이나 네이버 앱 <b>안에서 열린 화면</b>이라 그렇습니다. 이런
-            앱 내부 브라우저는 인쇄·저장 기능이 막혀 있습니다. 그 경우 앱이
-            알아서 안내해 줍니다 —
-            <b>안드로이드는 「크롬으로 열기」</b> 버튼이 나오고,
-            <b>아이폰은</b> 오른쪽 위 <b>···</b> → <b>다른 브라우저로 열기</b>를
-            누르시면 됩니다. 크롬·사파리에서 열면 정상 동작합니다.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <!-- 9 급여 공유 -->
-    <section id="share" class="sec">
-      <p class="sec__step">STEP 9</p>
-      <h2 class="sec__h">급여 내역을 링크로 보내기</h2>
-      <p class="sec__lead">
-        급여 화면의 <b>「공유」</b> 버튼입니다. 받은 사람은 <b>로그인 없이</b>
-        그 달 급여 내역을 볼 수 있습니다.
-      </p>
-
-      <div class="note note--warn">
-        <p class="note__h">보내기 전에 한 번만 생각해 주세요</p>
-        <p>
-          취업규정 제67조는 <b>급여를 타인에게 공개하는 것</b>을 징계사유로
-          두고 있습니다. 본인 급여라도 링크가 회사 밖으로 나가면 문제가 될 수
-          있습니다. 링크를 아는 사람은 누구나 열 수 있으니, 단체 대화방에
-          올리는 일은 특히 피하세요.
-        </p>
-      </div>
-
-      <div class="tablewrap">
-        <table class="tbl">
+      <h3>주휴수당</h3>
+      <p>한 주는 <b>일요일~토요일</b>이고, 주휴일은 그다음 <b>일요일</b>이에요. 주휴수당은 <b>주휴일(일요일)이 있는 달</b> 급여에 들어가요. 예) 11/29~12/5 주는 주휴일이 12/6이라 12월에 들어가요.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>평소 근무</th><th>주 소정근로</th><th>주휴수당</th></tr></thead>
           <tbody>
-            <tr><td><b>공개 기간</b></td><td>1 · 3 · <b>7일(기본)</b> · 14 · 30일 중에서 고릅니다</td></tr>
-            <tr><td><b>자동 삭제</b></td><td>기간이 지나면 링크가 <b>사라집니다.</b> 따로 지울 필요가 없습니다</td></tr>
-            <tr><td><b>직접 삭제</b></td><td>기간이 남았어도 목록에서 <b>삭제</b>를 누르면 즉시 끊깁니다</td></tr>
-            <tr><td><b>여러 개</b></td><td>동시에 20개까지. 달마다 · 용도마다 따로 만들 수 있습니다</td></tr>
-            <tr><td><b>메모</b></td><td>어떤 링크인지 구분하려고 붙입니다. <b>나만 보입니다</b></td></tr>
+            <tr><td>하루 8시간</td><td>5일 × 8시간 = 40시간</td><td>8시간분</td></tr>
+            <tr><td>하루 6시간</td><td>5일 × 6시간 = 30시간</td><td>6시간분</td></tr>
+            <tr><td>하루 4시간</td><td>5일 × 4시간 = 20시간</td><td>4시간분</td></tr>
           </tbody>
         </table>
       </div>
-
-      <p>
-        <b>「링크 만들기」</b>를 누르면 주소가 <b>자동으로 복사</b>됩니다. 그대로
-        붙여넣어 보내시면 됩니다. 목록에서는 몇 번 열렸는지, 며칠 남았는지
-        확인할 수 있습니다.
-      </p>
-
-      <div class="note">
-        <p class="note__h">보낸 뒤에 근태를 고쳐도 링크는 안 바뀝니다</p>
-        <p>
-          링크에는 <b>만든 그 순간의 숫자</b>가 그대로 저장됩니다. 나중에 달력을
-          고쳐도 이미 보낸 링크의 금액은 그대로입니다. 바뀐 내용을 보내려면
-          <b>링크를 새로 만드세요.</b>
-        </p>
-        <details class="why">
-          <summary>왜 그렇게 만들었나</summary>
-          <p>
-            열 때마다 다시 계산하려면 로그인하지 않은 사람에게 시급·근무시간·근태를
-            읽을 권한을 열어 줘야 합니다. 그 구멍을 안 내려고 결과만 복사해 둡니다.
-            덤으로 <b>&ldquo;내가 보고 보낸 그 화면&rdquo;</b>이 그대로 전달됩니다.
-          </p>
-        </details>
-      </div>
-
-      <div class="note note--good">
-        <p class="note__h">링크에 안 들어가는 것</p>
-        <p>
-          <b>이메일 주소는 들어가지 않습니다.</b> 로그인 아이디라서 뺐습니다.
-          받는 사람에게 보이는 것은 이름 · 시급 · 부양가족 수와 그 달 급여
-          내역뿐이고, 달력이나 다른 달로 넘어갈 수는 없습니다.
-        </p>
-      </div>
-    </section>
-
-    <!-- 주휴수당 -->
-    <section id="weekly" class="sec">
-      <h2 class="sec__h">주휴수당은 어떻게 붙나</h2>
-      <p class="sec__lead">
-        주 5일 계약이라 <strong>매주 같은 금액</strong>이 붙습니다.
-        그 주에 며칠 나왔는지로 달라지지 않습니다.
-      </p>
-
-      <div class="tablewrap">
-        <table class="tbl">
-          <thead><tr><th>근무 형태</th><th>1주 소정근로</th><th>주휴수당</th></tr></thead>
+      <ul>
+        <li>그 주에 며칠 나왔는지가 아니라 <b>계약대로(주 5일)</b> 계산해요. 휴무가 밀려 6일 일한 주도, 몰아 쉬어 3일 일한 주도 같아요(더 일한 날은 휴무 정산으로 돌아와요).</li>
+        <li>지각·조퇴·반차·반휴·연차·공가·경조·보건휴가는 결근이 아니라서 주휴가 그대로 나와요.</li>
+      </ul>
+      <p><b>주별 화면</b>에서 주마다 판정을 보여 줘요.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>판정</th><th>뜻</th></tr></thead>
           <tbody>
-            <tr><td><b>8시간</b></td><td>5일 × 8시간 = 40시간</td><td><b>8시간분</b></td></tr>
-            <tr><td><b>6시간</b></td><td>5일 × 6시간 = 30시간</td><td><b>6시간분</b></td></tr>
-            <tr><td><b>4시간</b></td><td>5일 × 4시간 = 20시간</td><td><b>4시간분</b></td></tr>
+            <tr><th>개근</th><td>주휴수당이 나와요.</td></tr>
+            <tr><th>진행 중</th><td>아직 안 끝난 주. "예정"으로 보이고 주가 끝나면 들어가요.</td></tr>
+            <tr><th>입력 필요</th><td>그 주에 안 찍은 날이 있어요. 채우면 계산돼요.</td></tr>
+            <tr><th>결근 있음</th><td>결근이 하루라도 있으면 그 주는 없어요.</td></tr>
+            <tr><th>전부 휴가</th><td>그 주 근무일을 전부 연차·공가 등 휴가로 쉬면 없어요. 하루라도 출근하면 나와요.</td></tr>
+            <tr><th>15시간 미만</th><td>한 주 소정근로가 15시간 미만이면 법상 대상이 아니에요.</td></tr>
+            <tr><th>근무 시작 전</th><td>근무 시작일 전 주예요.</td></tr>
           </tbody>
         </table>
       </div>
+      <details class="more">
+        <summary>야간 근무자도 주휴수당에는 야간수당이 안 붙나요?</summary>
+        <div class="more__body">
+          <p>네. 주휴일은 실제로 일하지 않는 날이라 야간 가산이 붙을 자리가 없어요. 연차·공가 같은 유급휴가도 같아요. 야간수당은 "밤에 일한 것에 대한 가산"이라 통상임금(소정근로의 대가)에 들어가지 않기 때문이에요. 실제로 밤에 일한 날에는 당연히 따로 붙어요.</p>
+        </div>
+      </details>
 
-      <ul class="bullets">
-        <li>
-          <b>연차·반차·반휴·공가·보건휴가를 써도 그대로 나옵니다.</b>
-          유급휴가는 출근한 것으로 봅니다.
-        </li>
-        <li>
-          <b>결근이 있으면 그 주만</b> 안 나옵니다. 다른 주는 영향이 없습니다.
-        </li>
-        <li>
-          휴무가 밀려 <b>6일·7일 일한 주라고 더 나오지는 않습니다.</b>
-          소정근로일은 계약대로 주 5일이고, 더 일한 만큼은
-          <a href="#dayoff">미사용 휴무 수당</a>으로 돌아옵니다.
-        </li>
+      <h3>4대보험 · 세금</h3>
+      <ul>
+        <li>4대보험은 그달 1일에 적용되는 요율로, <b>이번 달 급여 기준</b>으로 계산한 예상액이에요. 회사는 신고한 보수월액 기준으로 떼고 나중에 정산해서 몇 백 원~몇 천 원 차이가 날 수 있어요.</li>
+        <li>소득세는 국세청 근로소득 간이세액표에서 월급(비과세 빼고)과 부양가족 수로 찾고, 8~20세 자녀 공제를 빼요. 지방소득세는 소득세의 10%예요.</li>
+        <li>계산은 <b>상시근로자 5인 이상 사업장</b> 기준이에요.</li>
       </ul>
 
-      <div class="note note--warn">
-        <p class="note__h">야간 근무자도 주휴수당에는 야간수당이 안 붙습니다</p>
-        <p>
-          야간(22:00~06:00)에 고정으로 일하시는 분들이 자주 묻는 부분입니다.
-          <b>주휴일은 실제로 일하지 않는 날</b>이라 야간가산이 붙을 자리가 없습니다.
-          연차·공가도 같습니다.
-        </p>
-        <details class="why">
-          <summary>왜 그런가</summary>
-          <p>
-            야간수당은 <b>통상임금에 0.5배를 곱해서 만드는 수당</b>입니다
-            (근로기준법 제56조). 그러니 통상임금 안에 야간수당을 넣으면
-            자기 자신을 재료로 자기를 만드는 셈이 됩니다.
-          </p>
-          <p>
-            주휴수당·연차수당은 모두 <b>통상임금</b> 기준입니다
-            (근로기준법 시행령 제6조 — 소정근로의 대가로 정기적·일률적으로
-            정한 임금). 야간수당은 &lsquo;소정근로의 대가&rsquo;가 아니라
-            &lsquo;밤에 일한 것에 대한 가산&rsquo;이라 여기에 들어가지 않습니다.
-          </p>
-          <p>
-            <b>실제로 밤에 일한 날에는 당연히 붙습니다.</b> 예를 들어
-            16:00~01:00 근무자는 매 근무일 3시간이 야간에 걸리므로
-            그만큼 야간수당이 따로 나옵니다. 「내 정보」에서 일급을 보시면
-            기본과 야간가산이 나뉘어 표시됩니다.
-          </p>
-        </details>
+      <h3>PDF로 저장</h3>
+      <div class="tbl">
+        <table>
+          <tbody>
+            <tr><th><span class="tag tag--app">앱</span></th><td>급여 명세 오른쪽 위 메뉴 › PDF → <span class="ui">파일로 저장</span>(저장할 곳 직접 고름) 또는 <span class="ui">공유하기</span></td></tr>
+            <tr><th><span class="tag tag--web">웹</span></th><td>위쪽 <span class="ui">PDF 저장</span> → 인쇄 창에서 프린터 대신 <b>PDF로 저장</b>을 골라요.</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="small">2쪽짜리예요(1쪽 요약·지급·공제, 2쪽 근무 요약·주휴 주별·일별 내역). 이름과 "예상액(공식 명세서 아님)"이 찍혀요.</p>
 
-      <div class="note">
-        <p class="note__h">달 경계에 걸친 주</p>
-        <p>
-          한 주가 두 달에 걸치면 <b>월요일이 있는 달</b>에서 한 번만 나옵니다.
-          8월 급여에서 안 보이면 7월이나 9월에 들어가 있는 것이지
-          사라진 게 아닙니다. 그래서 달마다 주휴가 <b>4번인 달과 5번인 달</b>이
-          번갈아 나옵니다.
-        </p>
+      <h3>공유 링크</h3>
+      <p><span class="tag tag--web">웹</span> 위쪽 <span class="ui">공유 링크 (7일)</span>, <span class="tag tag--app">앱</span> 오른쪽 위 메뉴 › 공유 링크. 열리는 기간을 <b>1일 · 7일(기본) · 30일</b> 중에서 골라요.</p>
+      <ul>
+        <li>받은 사람은 로그인 없이 <b>실수령액 · 세전 · 공제 · 근무일수 · OT 시간만</b> 볼 수 있어요. 이름은 <b>홍**</b>처럼 가려지고, 근무시간·일별 기록은 안 보여요.</li>
+        <li>링크에는 <b>만든 순간의 금액</b>이 고정돼요. 나중에 근태를 고쳐도 안 바뀌니, 새 금액을 보내려면 <span class="ui">새 금액으로 다시 만들기</span>를 눌러요.</li>
+        <li><b>한 달에 열린 링크는 1개</b>예요. 다시 만들면 옛 링크는 끊겨요.</li>
+        <li><span class="ui">링크 끊기</span>를 누르면 바로 안 열려요. 기간이 지나도 저절로 끊겨요.</li>
+        <li><span class="tag tag--app">앱</span> <span class="ui">카카오톡으로 보내기</span>도 있어요.</li>
+      </ul>
+      <div class="box box--warn">
+        <span class="box__t">보내기 전에 한 번만 생각해 주세요</span>
+        <p>링크를 아는 사람은 누구나 열 수 있어요. 회사 규정상 급여를 남에게 공개하는 것이 문제가 될 수 있으니, 단체 대화방에 올리는 일은 특히 피하세요.</p>
       </div>
-
-      <p class="small">
-        근로기준법 제55조·시행령 제30조(지급 요건),
-        시행령 제9조제1항 [별표2](금액 산정) 기준입니다.
-        주 15시간 미만 근로자는 법상 대상이 아닙니다(제18조제3항).
-      </p>
     </section>
 
-    <!-- 공지 -->
-    <section id="notice" class="sec">
-      <h2 class="sec__h">공지 확인</h2>
-      <p class="sec__lead">
-        화면 위쪽 <b>🔔</b> 에 관리자가 올린 공지가 모입니다.
-      </p>
+    <!-- ─────────────── 10. 내 정보 · 공지 · 알림 ─────────────── -->
+    <section class="sec" id="settings" aria-labelledby="settings-h">
+      <p class="sec__kicker">10 · 내 정보 탭</p>
+      <h2 id="settings-h">내 정보 · 공지 · 알림</h2>
 
-      <ul class="bullets">
-        <li>안 읽은 공지가 있으면 종에 <b>빨간 숫자</b>가 붙습니다.</li>
-        <li>
-          새 공지는 <b>새로고침 없이 바로 뜹니다.</b> 앱을 켜 두기만 하면
-          올라오는 즉시 숫자가 붙습니다.
-        </li>
-        <li>눌러서 열면 <b>전부 읽음 처리</b>됩니다. 하나씩 지울 필요 없습니다.</li>
-        <li>공지는 <b>읽기 전용</b>입니다. 답글이나 개인 쪽지 기능은 없습니다.</li>
+      <h3>공지</h3>
+      <p>종 아이콘(<span class="tag tag--app">앱</span> 달력 위, <span class="tag tag--web">웹</span> 위쪽)에 안 읽은 공지 수가 붙어요. 공지를 열면 읽음 처리되고, 목록의 <span class="ui">모두 읽음</span>으로 한꺼번에 읽음 처리할 수 있어요. 공지는 읽기만 할 수 있어요.</p>
+
+      <h3>알림</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>알림</th><th>언제</th></tr></thead>
+          <tbody>
+            <tr><th>공지 알림</th><td>점검·공휴일 반영 같은 공지가 올라올 때</td></tr>
+            <tr><th>근태 입력 알림</th><td>평소 퇴근 시각 + 5분에, <b>그날 입력이 없고 쉬는 날이 아닐 때만</b></td></tr>
+            <tr><th>이전·가입 처리 결과</th><td>가입 요청·예전 기록 이전·오류 신고 답변·환불 등을 관리자가 처리했을 때</td></tr>
+            <tr><th>광고성 정보 (선택)</th><td>동의한 사람에게만. 밤 9시~아침 8시에는 보내지 않아요.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small"><span class="path">내 정보 › 알림</span>에서 켜고 꺼요. 휴대폰 설정에서 알림을 끄면 여기 설정과 관계없이 오지 않아요. <span class="tag tag--web">웹</span>은 첫 로그인 뒤 달력에서 브라우저 알림을 받을지 한 번 물어봐요. 아이폰은 사파리에서 <b>홈 화면에 추가</b>한 경우에만 알림을 받을 수 있어요.</p>
+
+      <h3>그 밖의 메뉴</h3>
+      <div class="cards cards--2">
+        <div class="card">
+          <h3>화면 테마</h3>
+          <p>라이트 · 다크 · 자동(기기 설정을 따름). 고른 값은 그 기기(브라우저)에만 저장돼요.</p>
+        </div>
+        <div class="card">
+          <h3>로그인 연결</h3>
+          <p>Google·카카오·네이버를 방법마다 하나씩 연결해요. <b>하나 더 연결해 두면</b> 한쪽 로그인에 문제가 생겨도 들어올 수 있어요. 마지막 하나는 해제할 수 없어요.</p>
+        </div>
+        <div class="card">
+          <h3>내 데이터 내보내기 (CSV)</h3>
+          <p>이번 달 · 지난달 · 전체 중 골라 근태 파일과 급여 파일 2개를 받아요. 엑셀에서 한글이 깨지지 않아요.</p>
+        </div>
+        <div class="card">
+          <h3>오류 신고</h3>
+          <p>누르는 순간 <b>지금 화면을 캡처</b>하고, 기기 정보와 그달 입력값·계산 내역을 함께 보내요(보내기 전에 뺄 수 있어요). 답변이 오면 알림이 오고, <span class="ui">더 문의하기</span>로 이어서 물어볼 수 있어요. 처리가 끝나면 90일 뒤 자동으로 지워요.</p>
+        </div>
+      </div>
+
+      <h3>로그아웃 · 회원 탈퇴</h3>
+      <ul>
+        <li><span class="tag tag--app">앱</span> 로그아웃하면 아직 못 올린 변경을 먼저 올리고, 휴대폰에 저장된 기록을 지워요(서버 기록은 그대로라 다시 로그인하면 보여요). 인터넷이 없으면 "저장 안 된 변경이 사라져요"를 물어봐요.</li>
+        <li><b>회원 탈퇴</b>는 <span class="path">내 정보 › 회원 탈퇴</span>. 앱을 지웠다면 웹의 <a href="https://salarycalculator.leejuhyeong.pe.kr/account/delete" target="_blank" rel="noopener">계정 삭제 페이지</a>에서 로그인해 탈퇴할 수 있어요(안드로이드에서도 열려요).</li>
+        <li>탈퇴하면 근태·OT·프로모션 기록, 근무 정보, 공유 링크, 실명 등이 <b>바로 지워져요</b>. 결제·환불 기록(5년), 결제 문의·분쟁 기록(3년), 로그인 기록(3개월)은 법에 따라 따로 보관한 뒤 지워요. <b>되돌릴 수 없어요.</b></li>
+        <li>유료 광고 제거 기간이 남아 있으면 <span class="ui">환불 요청하고 탈퇴</span>와 <span class="ui">환불 없이 탈퇴</span> 중에서 골라요.</li>
       </ul>
 
-      <div class="note">
-        <p class="note__h">앱을 안 켜 두고 있었다면</p>
-        <p>
-          그동안 올라온 공지는 <b>다음에 접속할 때 한꺼번에</b> 보입니다.
-          로그인만 하면 안 읽은 개수가 종에 그대로 붙어 있으니 놓치지 않습니다.
-        </p>
-      </div>
-
-      <p class="small">
-        공지를 올리고 지우는 것은 관리자만 할 수 있습니다.
-        내용에 궁금한 점이 있으면 관리자에게 직접 문의하세요.
-      </p>
+      <h3>점검 · 업데이트</h3>
+      <ul>
+        <li>점검 중에는 <b>"지금은 점검 중이에요"</b> 화면과 예상 시간이 보이고, 끝나면 자동으로 다시 열려요.</li>
+        <li><span class="tag tag--app">앱</span> 점검 중에 입력한 내용은 휴대폰에 남아 있다가 끝나면 저장돼요. 점검 화면의 <span class="ui">확인</span>을 누르면 앱이 닫혀요.</li>
+        <li><span class="tag tag--web">웹</span> 점검 중에는 저장할 수 없어요.</li>
+        <li><span class="tag tag--app">앱</span> 새 버전이 있으면 달력 위에 "새 버전이 있어요" 띠가 떠요. 꼭 필요한 업데이트면 업데이트 화면이 먼저 나와요.</li>
+      </ul>
     </section>
 
-    <!-- 화면 밝기 -->
-    <section id="display" class="sec">
-      <h2 class="sec__h">화면 밝기</h2>
-      <p class="sec__lead">
-        화면 위쪽 <b>◐</b> 를 누를 때마다 바뀝니다.
-      </p>
-
-      <div class="split">
-        <div class="split__box">
-          <h3>◐ 시스템 설정</h3>
-          <p>휴대폰·PC 설정을 따라갑니다. 기본값입니다.</p>
-        </div>
-        <div class="split__box">
-          <h3>☀ 밝게</h3>
-          <p>항상 밝은 화면으로 고정합니다.</p>
-        </div>
-        <div class="split__box">
-          <h3>☾ 어둡게</h3>
-          <p>항상 어두운 화면으로 고정합니다.</p>
-        </div>
-      </div>
-
-      <p class="small">
-        고른 값은 기억되니 다음에 들어와도 그대로입니다.
-        어두운 화면에서 <b>PDF로 저장</b>해도 종이는 흰 바탕으로 나옵니다.
-      </p>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="sec">
-      <h2 class="sec__h">자주 묻는 질문</h2>
-
-      <div class="faq">
-        <details>
-          <summary>OT 목표를 채우면 돈을 더 받나요?</summary>
-          <div>
-            <p>
-              <b>아닙니다.</b> 목표는 본인이 보려고 적어 두는 숫자일 뿐이라
-              급여 계산에 전혀 들어가지 않습니다. 채우든 못 채우든 지급액은 같습니다.
-            </p>
-            <p>
-              반대로 <b>목표를 안 정해도 손해가 없습니다.</b> 필요하신 분만 쓰세요.
-              지난 달 목표를 나중에 고쳐도 그 달 급여는 바뀌지 않습니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>OT를 분명히 넣었는데 목표에 잡히는 시간이 더 적습니다</summary>
-          <div>
-            <p>
-              목표와 견주는 시간은 <b>급여에 잡히는 연장근로 시간</b>이라
-              넣은 시각을 그냥 더한 값과 다를 수 있습니다. 세 가지 경우입니다.
-            </p>
-            <p>
-              <b>1.</b> 두 건이 겹치게 들어갔다 — 겹친 시간은 <b>한 번만</b> 셉니다.<br>
-              <b>2.</b> 근무시간과 겹쳤다 — 소정근로인 부분은 연장이 아닙니다.<br>
-              <b>3.</b> 그날을 <b>결근</b>으로 찍었다 — 결근일의 OT는 0으로 봅니다.
-            </p>
-            <p>
-              급여 화면의 <b>연장근로 시간</b>과 견줘 보세요. 두 화면은 같은 값을
-              쓰므로 항상 일치합니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>반차와 반휴, 언제 무엇을 찍나요?</summary>
-          <div>
-            <p>
-              일하는 시간은 <b>둘 다 소정근로의 절반</b>으로 같습니다.
-              <b>쉬는 나머지 반나절에 무엇을 썼는지</b>로 고르면 됩니다.
-            </p>
-            <p>
-              <b>반차</b> — 나머지 반나절에 <b>연차를 0.5일</b> 썼다.
-              그래서 하루치가 그대로 나오고 휴무는 줄지 않습니다.
-            </p>
-            <p>
-              <b>반휴</b> — 나머지 반나절에 <b>휴무를 0.5일</b> 썼다.
-              일한 반나절치만 나오고, 그 대신 미사용 휴무가 0.5일 줄어듭니다.
-            </p>
-            <p>
-              헷갈리면 <b>실제로 무엇을 쓰고 쉬었는지</b>에 맞추세요.
-              받는 돈을 보고 고르는 항목이 아닙니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>반휴를 쓰면 앞/뒤 중 어디를 고르느냐가 돈에 영향이 있나요?</summary>
-          <div>
-            <p>
-              <b>밤에 일하시는 분은 있습니다.</b> 뒤 반쪽은 밤 10시 이후에 걸려
-              야간수당이 붙고, 앞 반쪽은 안 붙습니다.
-              예) 16:00~01:00 근무자라면 앞 반쪽은 16:00~20:00 (야간 0),
-              뒤 반쪽은 21:00~01:00 (야간 3시간)입니다.
-            </p>
-            <p>
-              <b>실제로 일한 쪽을 고르시면 됩니다.</b> 낮에만 일하는 분은
-              어느 쪽을 골라도 금액이 같습니다.
-            </p>
-            <p>
-              참고로 <b>미사용 휴무 수당은 앞/뒤와 무관합니다.</b> 그건 특정 날짜에
-              붙는 값이 아니라 「그달에 못 받은 휴무의 나머지」라서입니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>보낸 공유 링크를 취소하고 싶습니다</summary>
-          <div>
-            <p>
-              급여 화면 → <b>공유</b> → 목록에서 해당 링크의 <b>삭제</b>를 누르세요.
-              누른 즉시 끊깁니다. 이미 받은 사람이 다시 열어도 안 열립니다.
-            </p>
-            <p>
-              지우는 걸 잊어도 <b>정한 기간이 지나면 알아서 사라집니다.</b>
-              기본은 7일입니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>링크를 받은 사람이 내 다른 달 급여도 볼 수 있나요?</summary>
-          <div>
-            <p>
-              <b>아닙니다.</b> 링크 하나에는 그 달 내역 하나만 들어 있습니다.
-              다른 달로 넘어가는 버튼도, 달력으로 들어가는 길도 없습니다.
-              로그인 화면으로도 이어지지 않습니다.
-            </p>
-            <p>
-              <b>이메일 주소도 들어가지 않습니다.</b> 보이는 것은 이름 · 시급 ·
-              부양가족 수와 그 달 금액뿐입니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>급여 화면 금액이 실제 급여랑 다릅니다</summary>
-          <div>
-            <p>아래 순서로 확인하세요. <b>위쪽일수록 차이가 큽니다.</b></p>
-            <ol>
-              <li>쉰 날을 전부 <b>휴무</b>로 찍었는가 <span class="pill">제일 흔한 원인</span></li>
-              <li>근무일수와 1일 근무시간이 맞는가 → 내 정보의 고정 근무시간대 확인</li>
-              <li>OT를 빠뜨리지 않았는가</li>
-              <li>이달 추가수당을 명세서대로 넣었는가</li>
-              <li>부양가족 수·자녀 수가 실제와 같은가 (소득세가 달라집니다)</li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>주휴수당이 안 붙었습니다</summary>
-          <div>
-            <p>
-              그 주에 <b>결근</b>이 있으면 그 주는 안 나옵니다. 연차·반차·반휴·공가·
-              보건휴가는 결근이 아니라 영향이 없습니다.
-            </p>
-            <p>
-              달 경계에 걸친 주라면 <b>월요일이 있는 달</b>에 들어가 있습니다.
-              8월에 안 보여도 7월이나 9월에서 나오니 사라진 게 아닙니다.
-              자세한 내용은 <a href="#weekly">주휴수당</a>을 보세요.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>주휴수당이 달마다 다릅니다 (4번인 달, 5번인 달)</summary>
-          <div>
-            <p>
-              정상입니다. 주휴는 <b>주 단위</b>로 붙는데 달의 길이가 28~31일로
-              제각각이라, 한 달에 월요일이 4번인 달과 5번인 달이 번갈아 옵니다.
-              1년으로 보면 정확히 맞아떨어집니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>4대보험이 실제랑 몇 백 원 다릅니다</summary>
-          <div>
-            <p>
-              회사는 보통 <b>전년도 보수총액</b> 기준으로 떼고 나중에 정산합니다.
-              이 도구는 <b>이번 달 급여</b> 기준이라 그만큼 차이가 납니다. 정상입니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>다른 사람 근태가 보이나요?</summary>
-          <div>
-            <p>
-              안 보입니다. 본인 것만 보고 본인 것만 넣습니다. 내 것도 남에게 보이지
-              않습니다. 화면뿐 아니라 <b>서버에서도 막혀 있어서</b>, 주소를 바꿔
-              들어가도 남의 기록은 나오지 않습니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>기본급이 갑자기 줄었습니다</summary>
-          <div>
-            <p>
-              <b>식대</b>를 넣으셨다면 정상입니다. 식대는 더 받는 돈이 아니라
-              기본급에서 떼어 옮기는 항목이라, 기본급이 그만큼 줄고 식대 줄이
-              생깁니다. <b>받는 총액은 그대로이고 실수령액은 오히려 늡니다</b>
-              (식대에는 세금이 안 붙기 때문입니다).
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>미사용 휴무 수당이 너무 크게 나옵니다</summary>
-          <div>
-            <p>
-              달이 끝나기 전이라 그렇습니다. 아직 안 찍은 날이 있으면 그 날들이
-              전부 &lsquo;안 쉰 날&rsquo;로 잡힙니다. <b>&lsquo;잠정&rsquo;</b>
-              표시가 붙어 있다면 아직 확정 금액이 아닙니다. 쉰 날을
-              <b>휴무</b>로 찍을수록 줄어듭니다.
-            </p>
-            <p>
-              달이 끝났는데도 크다면, <b>쉬는 날인데 나와서 일한 날</b>을 빠뜨린
-              것일 수 있습니다. 그런 날은 <b>휴무로 찍고 OT를 넣어야</b> 합니다.
-              안 찍으면 미사용 휴무로도 남아 <b>같은 하루를 두 번</b> 받는
-              금액이 나옵니다. <a href="#dayoff">휴무 정산</a>을 보세요.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>로그인이 안 됩니다 / 등록되지 않은 이메일이라고 나옵니다</summary>
-          <div>
-            <p>
-              관리자가 등록한 이메일만 쓸 수 있습니다. 등록을 요청해 주세요.
-              비밀번호가 기억 안 나면 <b>「비밀번호를 잊으셨나요?」</b>로 6자리 코드를 받으시면 됩니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>연차가 몇 개 남았는지 나오나요?</summary>
-          <div>
-            <p>
-              안 나옵니다. 실제 잔여와 어긋난 숫자를 보여 주면 오히려 헷갈리기 때문에,
-              <b>그달에 며칠 썼는지만</b> 표시합니다.
-            </p>
-          </div>
-        </details>
-
-        <details>
-          <summary>휴대폰에서도 쓸 수 있나요?</summary>
-          <div>
-            <p>
-              됩니다. 앱을 깔 필요 없이 주소로 들어가시면 됩니다.
-              브라우저 메뉴의 <b>「홈 화면에 추가」</b>를 쓰면 앱처럼 아이콘으로 열 수 있습니다.
-            </p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- 정리 -->
-    <section id="remember" class="sec">
-      <h2 class="sec__h">딱 세 가지만 기억하세요</h2>
-      <ol class="final">
-        <li>
-          <h3>쉰 날은 <span class="hl">휴무</span>로 찍기</h3>
-          <p>안 찍으면 미사용 휴무 수당이 뻥튀기됩니다. 가장 흔하고 가장 큰 오차입니다.</p>
-        </li>
-        <li>
-          <h3>내 정보가 정확해야 합니다</h3>
-          <p>시급과 고정 근무시간대가 기준입니다. 이게 틀리면 나머지가 전부 틀립니다.</p>
-        </li>
-        <li>
-          <h3>예상액입니다</h3>
-          <p>회사의 공식 급여명세서를 대체하지 않습니다. 차이가 크면 명세서와 대조해 보세요.</p>
-        </li>
+    <!-- ─────────────── 11. 예전 기록 ─────────────── -->
+    <section class="sec" id="migrate" aria-labelledby="migrate-h">
+      <p class="sec__kicker">11 · 마감일까지만</p>
+      <h2 id="migrate-h">예전 기록 옮기기</h2>
+      <p class="lead">예전 근태관리 계산기를 <b>이메일·비밀번호</b>로 쓰셨나요? 새 계산기는 예전 비밀번호로 로그인하지 않아요. 새로 가입한 뒤 <b>이전을 요청</b>하면 관리자가 확인하고 옮겨 드려요.</p>
+      <ol class="steps">
+        <li><h4>요청하기</h4><p>가입 마지막 단계에서 <span class="ui">예전 기록 옮겨 달라고 요청하기</span>, 또는 나중에 <span class="path">내 정보 › 예전 기록 이전 요청</span>에서.</p></li>
+        <li><h4>적을 것</h4><p>본인인증한 이름으로 찾아요. 예전에 쓰던 이메일(기억나면)과 관리자에게 남길 말을 적고 <span class="ui">이전 요청 보내기</span>.</p></li>
+        <li><h4>기다리는 동안</h4><p>새 계정은 그대로 쓰셔도 돼요. 확인 중이면 요청 내용을 고칠 수 있어요.</p></li>
+        <li><h4>옮겨지면</h4><p>알림과 메일로 알려 드려요. 다음에 열면 옮긴 근태·OT·프로모션 수를 보여 줘요.</p></li>
       </ol>
+      <div class="box box--warn">
+        <span class="box__t">옮긴 뒤 꼭 확인해 주세요</span>
+        <ul>
+          <li>옮기면 <b>근무 정보가 예전 설정으로 바뀌어요.</b> 시급·근무시간이 지금과 맞는지 확인하세요.</li>
+          <li>새 계정과 같은 날짜 기록이 있으면 관리자가 확인해 정리해요.</li>
+          <li>이상한 점은 <b>7일 안에 오류 신고</b>로 알려 주세요.</li>
+        </ul>
+      </div>
+      <p class="small">요청할 수 있는 마감일은 가입 화면과 내 정보에 보여요. <b>마감일이 지나면 메뉴가 사라지고 옮기지 않은 예전 기록은 삭제돼요.</b> 맞는 예전 계정을 못 찾으면 사유와 함께 반려되고, 다시 요청할 수 있어요.</p>
+    </section>
 
-      <a class="btn btn--primary btn--wide" href="https://salarycalculator-zeta.vercel.app" target="_blank" rel="noopener">
-        계산기 열기 <span aria-hidden="true">↗</span>
-      </a>
+    <!-- ─────────────── 12. 광고 제거 · 후원 ─────────────── -->
+    <section class="sec" id="support" aria-labelledby="support-h">
+      <p class="sec__kicker">12 · 선택</p>
+      <h2 id="support-h">광고 제거 · 후원</h2>
+      <p class="lead">계산 기능은 모두 무료예요. <span class="tag tag--app">앱</span>에는 달력·급여 명세 아래에 광고가 보이고, 웹에는 지금 광고가 없어요.</p>
+
+      <div class="cards cards--3">
+        <div class="card">
+          <h3>광고 보고 24시간 <span class="tag tag--app">앱</span></h3>
+          <p>짧은 광고를 끝까지 보면 24시간 동안 광고가 사라져요. 하루 3번, 최대 72시간까지 쌓여요.</p>
+        </div>
+        <div class="card">
+          <h3>기간제 광고 제거</h3>
+          <p>1개월 · 3개월 · 12개월. 앱은 Google Play, 웹은 카드·간편결제로 사요. <b>어디서 사든 같은 계정의 웹·앱 모두</b> 광고가 사라지고, 남은 기간 뒤로 이어 붙어요.</p>
+        </div>
+        <div class="card">
+          <h3>응원 후원</h3>
+          <p>혜택 없이 개발을 응원하는 거예요. 누적 금액에 따라 내 정보에 새싹·나무·숲 배지가 붙어요(나만 보여요).</p>
+        </div>
+      </div>
+
+      <h3>환불</h3>
+      <p>자세한 환불 조건은 <a href="https://salarycalculator.leejuhyeong.pe.kr/terms?tab=paid" target="_blank" rel="noopener">유료서비스 · 환불 규정</a>에서 확인하세요.</p>
+    </section>
+
+    <!-- ─────────────── 13. FAQ ─────────────── -->
+    <section class="sec faq" id="faq" aria-labelledby="faq-h">
+      <p class="sec__kicker">13</p>
+      <h2 id="faq-h">자주 묻는 질문</h2>
+
+      <p class="faq__group">금액</p>
+      <details id="faq-diff">
+        <summary>급여 명세 금액이 실제 급여와 달라요</summary>
+        <div class="a">
+          <p>위에서부터 차이가 큰 순서예요.</p>
+          <ol>
+            <li>쉰 날을 전부 <b>휴무</b>로 찍었나요? 안 찍은 날이 있으면 휴무 정산이 계산되지 않아요. <b>제일 흔한 원인</b>이에요.</li>
+            <li>쉬는 날 불려 나온 날을 '근무'로 찍지 않았나요? <b>휴무 + OT</b>로 넣어야 해요.</li>
+            <li>근무 정보의 시급·평소 근무시간·휴게가 맞나요? 바뀐 날부터 <b>적용 시작일</b>을 맞게 골랐나요?</li>
+            <li>OT를 빠뜨리지 않았나요? 휴게 구간을 빼고 넣었나요?</li>
+            <li>이달 추가수당을 회사 명세서대로 넣었나요?</li>
+            <li>부양가족·자녀 수가 회사에 신고한 것과 같나요? (소득세가 달라져요)</li>
+          </ol>
+          <p>줄을 눌러 계산식을 보고, 일별 내역에서 날짜별 금액을 맞춰 보면 어디서 차이가 나는지 찾기 쉬워요.</p>
+        </div>
+      </details>
+      <details id="faq-settle">
+        <summary>휴무 정산에 금액이 안 나오고 "월말 반영"만 보여요</summary>
+        <div class="a">
+          <p>정상이에요. 휴무 정산은 <b>그달이 끝난 뒤</b>에 금액이 나와요. 달이 끝났는데도 "미입력 N일을 채우면 계산돼요"가 보이면, 그달에 안 찍은 날이 남아 있는 거예요. 달력에서 미입력 날을 찾아 채워 주세요. → <a href="#dayoff">휴무 정산이란?</a></p>
+        </div>
+      </details>
+      <details id="faq-juhu">
+        <summary>주휴수당이 안 붙었어요</summary>
+        <div class="a">
+          <p>급여 명세 › 주휴수당 주별에서 그 주의 판정을 보세요.</p>
+          <ul>
+            <li><b>입력 필요</b>: 그 주에 안 찍은 날이 있어요.</li>
+            <li><b>결근 있음</b>: 결근이 있는 주는 없어요. 쉬는 날을 결근으로 찍지 않았는지 확인하세요.</li>
+            <li><b>전부 휴가</b>: 그 주 근무일을 전부 휴가로 쉬었어요.</li>
+            <li><b>진행 중</b>: 주가 끝나면 들어가요.</li>
+            <li>두 달에 걸친 주는 <b>주휴일(일요일)이 있는 달</b>에 들어가요. 이번 달에 안 보이면 다음 달에 있어요.</li>
+          </ul>
+        </div>
+      </details>
+      <details id="faq-juhu-count">
+        <summary>주휴수당이 4번인 달과 5번인 달이 있어요</summary>
+        <div class="a"><p>정상이에요. 주휴는 주 단위로 붙는데 달 길이가 28~31일로 달라서, 일요일이 4번인 달과 5번인 달이 번갈아 와요. 1년으로 보면 정확히 맞아요.</p></div>
+      </details>
+      <details id="faq-base">
+        <summary>기본급이 갑자기 줄었어요</summary>
+        <div class="a"><p><b>식대</b>를 넣었다면 정상이에요. 식대는 기본급에서 떼어 옮기는 항목이라 기본급이 그만큼 줄고 식대 줄이 생겨요. 세전 합계는 그대로이고, 식대에는 세금이 안 붙어 실수령액은 오히려 조금 늘어요.</p></div>
+      </details>
+      <details id="faq-ins">
+        <summary>4대보험이 실제와 조금 달라요</summary>
+        <div class="a"><p>회사는 신고한 보수월액(보통 전년도 기준)으로 떼고 나중에 정산해요. 이 계산기는 이번 달 급여 기준이라 그만큼 차이가 나요. 정상이에요.</p></div>
+      </details>
+      <details id="faq-holiday">
+        <summary>공휴일에 일했는데 더 붙지 않아요</summary>
+        <div class="a"><p>현장 방식대로 <b>공휴일도 휴무 중 하루</b>로 계산해요. 근무로 스케줄된 공휴일은 평일과 같은 1배이고, 대체휴무로 쉰 날을 휴무로 찍으면 맞춰져요. 대체휴무를 못 받으면 남은 휴무가 월말에 1.5배로 들어가요. 쉬는 날이었는데 불려 나왔다면 <b>휴무 + OT</b>(1.5배)로 넣어 주세요. 법 기준과 다른 부분은 급여 명세의 <b>법 기준 참고</b> 상자에 보여 줘요.</p></div>
+      </details>
+      <details id="faq-half">
+        <summary>반휴를 앞으로 찍느냐 뒤로 찍느냐에 따라 금액이 달라요</summary>
+        <div class="a"><p>반쪽은 휴게 시간을 기준으로 나눠서 앞뒤 길이가 다를 수 있고, 밤 10시 이후에 걸리는 쪽에는 야간수당이 붙어요. <b>실제로 일한 쪽</b>을 고르세요. 휴무 정산(남은 휴무 0.5일)은 앞뒤와 상관없이 같아요.</p></div>
+      </details>
+      <details id="faq-goal">
+        <summary>OT 목표를 채우면 돈을 더 받나요?</summary>
+        <div class="a"><p>아니요. 본인이 보려고 적어 두는 숫자라 급여 계산에 전혀 들어가지 않아요. 안 정해도 손해가 없어요.</p></div>
+      </details>
+      <details id="faq-leave">
+        <summary>연차가 몇 개 남았는지 나오나요?</summary>
+        <div class="a"><p>안 나와요. 실제 잔여와 다른 숫자를 보여 주면 오히려 헷갈려서, 그달에 쓴 날만 보여 줘요.</p></div>
+      </details>
+
+      <p class="faq__group">계정 · 기기</p>
+      <details id="faq-android">
+        <summary>안드로이드 폰에서 웹이 안 열려요</summary>
+        <div class="a"><p>안드로이드에서는 앱으로만 쓸 수 있어요. 나오는 화면에서 <span class="ui">Play 스토어에서 설치</span>를 누르고, 웹에서 쓰던 계정으로 로그인하면 기록이 그대로 있어요. 앱이 이미 있으면 <span class="ui">앱 열기</span>가 나와요.</p></div>
+      </details>
+      <details id="faq-iphone">
+        <summary>아이폰 앱은 없나요?</summary>
+        <div class="a"><p>아직 없어요. 사파리로 웹을 쓰면 돼요. 사파리 공유 메뉴의 <b>홈 화면에 추가</b>를 쓰면 아이콘으로 열 수 있고, 알림도 받을 수 있어요.</p></div>
+      </details>
+      <details id="faq-phone">
+        <summary>휴대폰을 바꿨거나 앱을 지웠어요</summary>
+        <div class="a"><p>기록은 서버에 있어요. 새 폰에 앱을 깔고 <b>같은 방법으로 로그인</b>하면 그대로 보여요. 다만 앱을 지우기 전에 "저장 안 된 변경"이 남아 있었다면 그 변경은 사라져요. 인터넷에 연결해 다 올라간 뒤 지우세요.</p></div>
+      </details>
+      <details id="faq-which">
+        <summary>어떤 방법으로 가입했는지 기억이 안 나요</summary>
+        <div class="a"><p>기기에 "지난번에 사용" 표시가 있으면 그 방법으로 들어가세요. 그래도 모르겠으면 아무 방법으로 로그인해 본인인증을 하면, 이미 가입한 계정을 찾아 지금 로그인을 연결해 줘요. 계정은 한 사람에 하나라 새로 생기지 않아요.</p></div>
+      </details>
+      <details id="faq-old-login">
+        <summary>예전 이메일·비밀번호 로그인이 안 보여요</summary>
+        <div class="a"><p>새 계산기는 Google·카카오·네이버 로그인만 써요. 새로 가입한 뒤 마감일까지 예전 기록 이전을 요청하면 관리자가 옮겨 드려요. → <a href="#migrate">예전 기록 옮기기</a></p></div>
+      </details>
+      <details id="faq-privacy">
+        <summary>다른 사람이 내 근태나 급여를 볼 수 있나요?</summary>
+        <div class="a"><p>아니요. 본인 것만 보고 본인 것만 넣어요. 관리자도 근태·급여는 볼 수 없고, 내가 오류 신고나 이전 요청 때 <b>직접 보낸 자료</b>만 확인해요. 내가 공유 링크를 만든 경우에만 받은 사람이 그 달 요약을 볼 수 있어요.</p></div>
+      </details>
+      <details id="faq-share-cancel">
+        <summary>보낸 공유 링크를 취소하고 싶어요</summary>
+        <div class="a"><p>급여 명세 › 공유 링크에서 <span class="ui">링크 끊기</span>를 누르면 바로 안 열려요. 잊어도 정한 기간(기본 7일)이 지나면 저절로 끊겨요.</p></div>
+      </details>
+      <details id="faq-offline">
+        <summary>인터넷이 없을 때도 입력할 수 있나요?</summary>
+        <div class="a"><p><span class="tag tag--app">앱</span>은 돼요. 휴대폰에 저장했다가 연결되면 자동으로 올려요. <span class="tag tag--web">웹</span>은 인터넷이 있어야 저장돼요.</p></div>
+      </details>
+    </section>
+
+    <!-- ─────────────── 마무리 ─────────────── -->
+    <section class="sec" id="remember" aria-labelledby="remember-h">
+      <h2 id="remember-h">딱 세 가지만 기억하세요</h2>
+      <div class="three">
+        <div class="card"><h3>쉰 날은 '휴무'로 찍기</h3><p>안 찍은 날이 있으면 휴무 정산이 계산되지 않아요. 특근은 휴무 + OT.</p></div>
+        <div class="card"><h3>근무 정보가 정확해야 해요</h3><p>시급·평소 근무시간·휴게가 모든 계산의 기준이에요. 바뀌면 적용 시작일을 맞게.</p></div>
+        <div class="card"><h3>예상액이에요</h3><p>회사 공식 급여명세서를 대체하지 않아요. 차이가 크면 일별 내역으로 대조해 보세요.</p></div>
+      </div>
+      <p style="margin-top:20px"><a class="btn btn--primary" href="https://salarycalculator.leejuhyeong.pe.kr" target="_blank" rel="noopener">계산기 열기 <span aria-hidden="true">↗</span></a></p>
     </section>
 
     <footer class="foot">
       <p>근로자 편의를 위해 같은 근로자인 이주형이 만든 도구입니다. 회사의 공식 급여명세서를 대체하지 않습니다. 문제 발생시 연락주세요.</p>
-      <p class="foot__meta">
-        계산 근거 · 근로기준법 제55조(주휴) · 제56조(연장 150% / 야간·휴일 가산 50%) ·
-        소득세법 시행령 [별표2] 근로소득 간이세액표
-      </p>
+      <p>궁금한 점이나 계산이 이상하면 앱·웹의 <b>오류 신고</b>로 알려 주세요. 메일: salarycalculator@leejuhyeong.pe.kr</p>
+      <div class="foot__links">
+        <a href="https://salarycalculator.leejuhyeong.pe.kr/terms?tab=terms" target="_blank" rel="noopener">이용약관</a>
+        <a href="https://salarycalculator.leejuhyeong.pe.kr/terms?tab=privacy" target="_blank" rel="noopener">개인정보처리방침</a>
+        <a href="https://salarycalculator.leejuhyeong.pe.kr/terms?tab=paid" target="_blank" rel="noopener">유료서비스 · 환불 규정</a>
+        <a href="https://salarycalculator.leejuhyeong.pe.kr/account/delete" target="_blank" rel="noopener">계정 삭제</a>
+      </div>
+      <p class="small">계산 근거 · 근로기준법 제55조(주휴) · 제56조(연장 150% / 야간 가산 50%) · 소득세법 시행령 [별표2] 근로소득 간이세액표 · 상시근로자 5인 이상 사업장 기준</p>
     </footer>
-
   </main>
 </div>
 
-<button class="totop" id="toTop" hidden>
-  <span aria-hidden="true">↑</span><span class="sr-only">맨 위로</span>
-</button>
+<button class="totop" id="toTop" hidden aria-label="맨 위로">↑</button>
 
 <script src="assets/app.js" defer></script>
 </body>
